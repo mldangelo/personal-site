@@ -1,6 +1,6 @@
+import DateRange from '@/components/Projects/DateRange';
 import type { Appearance } from '@/data/speaking';
 import { smartQuotes } from '@/lib/typography';
-import { formatMonthYear } from '@/lib/utils';
 
 interface EntryProps {
   data: Appearance;
@@ -28,9 +28,7 @@ export default function Entry({ data }: EntryProps) {
       rel="noopener noreferrer"
     >
       <div className="project-entry-meta">
-        <time className="project-dates" dateTime={date}>
-          {formatMonthYear(`${date.slice(0, 7)}-01`)}
-        </time>
+        <DateRange date={date} />
         <span className="project-entry-role">{format}</span>
         <span className="project-entry-role">{place}</span>
       </div>

@@ -13,7 +13,7 @@ export interface Appearance {
    */
   title: string;
   format: AppearanceFormat;
-  /** ISO day, or ISO month when the exact day is uncertain. */
+  /** First day of the appearance, or of its event when no day is published. */
   date: string;
   /** City, as a reader would place the event. */
   place: string;
@@ -42,11 +42,10 @@ const appearances: Appearance[] = [
     desc: 'At AWS re:Invent’s Startup Plaza with Jean Malha (AWS), Andy Berman (Runlayer), and Yair Saban (Air).',
     link: 'https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=Michael%20D%27Angelo',
   },
-  // Both roundtables took place on the same day. The exact day is uncertain.
   {
     title: 'Application security with coding agents',
     format: 'Roundtable',
-    date: '2026-12',
+    date: '2026-12-01',
     place: 'Las Vegas',
     desc: 'Co-hosted with AWS’s Matthew Bretan at re:Invent, covering Codex Security and AWS Continuum.',
     link: 'https://www.linkedin.com/feed/update/urn:li:activity:7533588481982455808/',
@@ -54,7 +53,7 @@ const appearances: Appearance[] = [
   {
     title: 'AWS security partner roundtable',
     format: 'Roundtable',
-    date: '2026-12',
+    date: '2026-12-01',
     place: 'Las Vegas',
     desc: 'At re:Invent with AWS security partners, discussing OpenAI cyber models on Amazon Bedrock.',
     link: 'https://www.linkedin.com/feed/update/urn:li:activity:7534749815512129536/',

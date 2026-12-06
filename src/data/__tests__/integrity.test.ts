@@ -20,12 +20,11 @@ describe('data the site publishes', () => {
     }
   });
 
-  it('uses real calendar days or months for appearances', () => {
+  it('dates every appearance with a real calendar day', () => {
     for (const { date } of getAppearances()) {
-      const calendarDay = date.length === 7 ? `${date}-01` : date;
-      expect(
-        new Date(`${calendarDay}T00:00:00Z`).toISOString().slice(0, 10),
-      ).toBe(calendarDay);
+      expect(new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10)).toBe(
+        date,
+      );
     }
   });
 });
