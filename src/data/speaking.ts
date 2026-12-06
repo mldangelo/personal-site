@@ -1,38 +1,75 @@
 /**
- * Public appearances: panels, talks, and demos with an organiser's own record.
+ * Selected appearances with a public record.
  *
- * The record is credible only if a reader can check it, so every entry links
- * the organiser's own page or post for the session, and it should name
- * Michael. Where an organiser's published lineup is stale, the entry says so
- * in a comment rather than linking something unofficial. Closed-door
- * sessions, run on behalf of OpenAI, are mentioned on the page but never
- * listed here.
+ * Panels and demos link to the organiser's own record. An owner-approved
+ * roundtable can link to a firsthand recap. Note gaps in a published lineup
+ * in the entry's comment.
  */
 
 /**
  * The format as the organiser billed it. An Arsenal Lab is a hands-on tool
  * demonstration, not a talk; extend this union rather than stretch a label.
  */
-type AppearanceFormat = 'Panel' | 'Arsenal Lab' | 'Tech session';
+type AppearanceFormat = 'Panel' | 'Arsenal Lab' | 'Tech session' | 'Roundtable';
 
 export interface Appearance {
   /**
-   * The session's own title, or the event's name when the session was a demo
-   * of a tool or its host published no title.
+   * The session's own title when published, or a description of the session
+   * or event.
    */
   title: string;
   format: AppearanceFormat;
   /** First day of the appearance, or of its event when no day is published. */
   date: string;
+  /** Last day of the event when the record gives only the conference dates. */
+  endDate?: string;
   /** City, as a reader would place the event. */
   place: string;
   /** What the title and format leave out: the host, the event, who else. */
   desc: string;
-  /** The organiser's own record of the session, naming Michael. */
+  /** The public record of the session. */
   link: string;
 }
 
 const appearances: Appearance[] = [
+  // AWS's guide names the session lead, Chet Kapoor. The attendee recap
+  // records Michael on the panel: dev.classmethod.jp/articles/reinvent2026-report-sec001/
+  {
+    title: 'The Future of Security',
+    format: 'Panel',
+    date: '2026-12-03',
+    place: 'Las Vegas',
+    desc: 'Mainstage panel at AWS re:Invent Security Day with Evan McHenry, Derek Bush, and Sunil Potti.',
+    link: 'https://aws.amazon.com/events/reinvent/sessions/security-focus/',
+  },
+  {
+    title: 'Building AI agents you can trust: From models to supply chain',
+    format: 'Panel',
+    date: '2026-12-01',
+    place: 'Las Vegas',
+    desc: 'At AWS re:Invent’s Startup Plaza with Jean Malha (AWS), Andy Berman (Runlayer), and Yair Saban (Air).',
+    link: 'https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=Michael%20D%27Angelo',
+  },
+  // Isaac Evans's December 1 recap dates the roundtable to the night before.
+  {
+    title: 'Application security with coding agents',
+    format: 'Roundtable',
+    date: '2026-11-30',
+    place: 'Las Vegas',
+    desc: 'Co-hosted with AWS’s Matthew Bretan at re:Invent. We discussed the security of agent-written code, Codex Security, and AWS Continuum.',
+    link: 'https://www.linkedin.com/feed/update/urn:li:activity:7533588481982455808/',
+  },
+  // Mark Mac Ewen's recap places the roundtable at re:Invent. The dates
+  // cover the conference week.
+  {
+    title: 'AWS security partner roundtable',
+    format: 'Roundtable',
+    date: '2026-11-30',
+    endDate: '2026-12-04',
+    place: 'Las Vegas',
+    desc: 'With AWS security partners at re:Invent on using OpenAI cyber models in Amazon Bedrock.',
+    link: 'https://www.linkedin.com/feed/update/urn:li:activity:7534749815512129536/',
+  },
   // The EY host's post about Codex Day names Michael's tech session but gives
   // no title or day, so the entry takes the event's name and first day.
   {

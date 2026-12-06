@@ -18,7 +18,7 @@ interface EntryProps {
  * host a listener needs to tell two panels apart.
  */
 export default function Entry({ data }: EntryProps) {
-  const { title, format, date, place, desc, link } = data;
+  const { title, format, date, endDate, place, desc, link } = data;
 
   return (
     <a
@@ -28,7 +28,7 @@ export default function Entry({ data }: EntryProps) {
       rel="noopener noreferrer"
     >
       <div className="project-entry-meta">
-        <DateRange date={date} />
+        <DateRange date={date} endDate={endDate} />
         <span className="project-entry-role">{format}</span>
         <span className="project-entry-role">{place}</span>
       </div>
