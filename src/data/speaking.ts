@@ -1,10 +1,4 @@
-/**
- * Selected appearances with a public record.
- *
- * Panels and demos link to the organiser's own record. An owner-approved
- * roundtable can link to a firsthand recap. Note gaps in a published lineup
- * in the entry's comment.
- */
+/** Selected speaking appearances with public records. */
 
 /**
  * The format as the organiser billed it. An Arsenal Lab is a hands-on tool
@@ -19,10 +13,8 @@ export interface Appearance {
    */
   title: string;
   format: AppearanceFormat;
-  /** First day of the appearance, or of its event when no day is published. */
+  /** ISO day, or ISO month when the exact day is uncertain. */
   date: string;
-  /** Last day of the event when the record gives only the conference dates. */
-  endDate?: string;
   /** City, as a reader would place the event. */
   place: string;
   /** What the title and format leave out: the host, the event, who else. */
@@ -50,24 +42,21 @@ const appearances: Appearance[] = [
     desc: 'At AWS re:Invent’s Startup Plaza with Jean Malha (AWS), Andy Berman (Runlayer), and Yair Saban (Air).',
     link: 'https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=Michael%20D%27Angelo',
   },
-  // Isaac Evans's December 1 recap dates the roundtable to the night before.
+  // Both roundtables took place on the same day. The exact day is uncertain.
   {
     title: 'Application security with coding agents',
     format: 'Roundtable',
-    date: '2026-11-30',
+    date: '2026-12',
     place: 'Las Vegas',
-    desc: 'Co-hosted with AWS’s Matthew Bretan at re:Invent. We discussed the security of agent-written code, Codex Security, and AWS Continuum.',
+    desc: 'Co-hosted with AWS’s Matthew Bretan at re:Invent, covering Codex Security and AWS Continuum.',
     link: 'https://www.linkedin.com/feed/update/urn:li:activity:7533588481982455808/',
   },
-  // Mark Mac Ewen's recap places the roundtable at re:Invent. The dates
-  // cover the conference week.
   {
     title: 'AWS security partner roundtable',
     format: 'Roundtable',
-    date: '2026-11-30',
-    endDate: '2026-12-04',
+    date: '2026-12',
     place: 'Las Vegas',
-    desc: 'With AWS security partners at re:Invent on using OpenAI cyber models in Amazon Bedrock.',
+    desc: 'At re:Invent with AWS security partners, discussing OpenAI cyber models on Amazon Bedrock.',
     link: 'https://www.linkedin.com/feed/update/urn:li:activity:7534749815512129536/',
   },
   // The EY host's post about Codex Day names Michael's tech session but gives

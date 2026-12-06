@@ -20,14 +20,12 @@ describe('data the site publishes', () => {
     }
   });
 
-  it('dates every appearance with a real calendar day', () => {
-    const dates = getAppearances().flatMap(({ date, endDate }) =>
-      endDate ? [date, endDate] : [date],
-    );
-    for (const date of dates) {
-      expect(new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10)).toBe(
-        date,
-      );
+  it('uses real calendar days or months for appearances', () => {
+    for (const { date } of getAppearances()) {
+      const calendarDay = date.length === 7 ? `${date}-01` : date;
+      expect(
+        new Date(`${calendarDay}T00:00:00Z`).toISOString().slice(0, 10),
+      ).toBe(calendarDay);
     }
   });
 });

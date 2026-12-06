@@ -1,6 +1,6 @@
-import DateRange from '@/components/Projects/DateRange';
 import type { Appearance } from '@/data/speaking';
 import { smartQuotes } from '@/lib/typography';
+import { formatMonthYear } from '@/lib/utils';
 
 interface EntryProps {
   data: Appearance;
@@ -18,7 +18,7 @@ interface EntryProps {
  * host a listener needs to tell two panels apart.
  */
 export default function Entry({ data }: EntryProps) {
-  const { title, format, date, endDate, place, desc, link } = data;
+  const { title, format, date, place, desc, link } = data;
 
   return (
     <a
@@ -28,7 +28,9 @@ export default function Entry({ data }: EntryProps) {
       rel="noopener noreferrer"
     >
       <div className="project-entry-meta">
-        <DateRange date={date} endDate={endDate} />
+        <time className="project-dates" dateTime={date}>
+          {formatMonthYear(`${date.slice(0, 7)}-01`)}
+        </time>
         <span className="project-entry-role">{format}</span>
         <span className="project-entry-role">{place}</span>
       </div>
