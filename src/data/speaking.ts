@@ -4,7 +4,12 @@
  * The format as the organiser billed it. An Arsenal Lab is a hands-on tool
  * demonstration, not a talk; extend this union rather than stretch a label.
  */
-type AppearanceFormat = 'Panel' | 'Arsenal Lab' | 'Tech session' | 'Roundtable';
+type AppearanceFormat =
+  | 'Panel'
+  | 'Arsenal Lab'
+  | 'Tech session'
+  | 'Roundtable'
+  | 'Fireside chat';
 
 export interface Appearance {
   /**
@@ -24,15 +29,14 @@ export interface Appearance {
 }
 
 const appearances: Appearance[] = [
-  // AWS's guide names the session lead, Chet Kapoor. The attendee recap
-  // records Michael on the panel: dev.classmethod.jp/articles/reinvent2026-report-sec001/
+  // The attendee recap names the panelists in Chet Kapoor's mainstage session.
   {
     title: 'The Future of Security',
     format: 'Panel',
     date: '2026-12-03',
     place: 'Las Vegas',
     desc: 'Mainstage panel at AWS re:Invent Security Day with Evan McHenry, Derek Bush, and Sunil Potti.',
-    link: 'https://aws.amazon.com/events/reinvent/sessions/security-focus/',
+    link: 'https://dev.classmethod.jp/articles/reinvent2026-report-sec001/',
   },
   // Michael confirmed the booth session and date.
   {
@@ -48,16 +52,8 @@ const appearances: Appearance[] = [
     format: 'Panel',
     date: '2026-12-01',
     place: 'Las Vegas',
-    desc: 'At AWS re:Invent’s Startup Plaza with Jean Malha (AWS), Andy Berman (Runlayer), and Yair Saban (Air).',
-    link: 'https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=Michael%20D%27Angelo',
-  },
-  {
-    title: 'Application security with coding agents',
-    format: 'Roundtable',
-    date: '2026-12-01',
-    place: 'Las Vegas',
-    desc: 'Co-hosted with AWS’s Matthew Bretan at re:Invent, covering Codex Security and AWS Continuum.',
-    link: 'https://www.linkedin.com/feed/update/urn:li:activity:7533588481982455808/',
+    desc: 'At AWS re:Invent’s Startup Plaza with Jean Malha (AWS), Andy Berman (Runlayer), and Yair Saban (AIR).',
+    link: 'https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=SUP301',
   },
   {
     title: 'AWS security partner roundtable',
@@ -66,6 +62,14 @@ const appearances: Appearance[] = [
     place: 'Las Vegas',
     desc: 'At re:Invent with AWS security partners, discussing OpenAI cyber models on Amazon Bedrock.',
     link: 'https://www.linkedin.com/feed/update/urn:li:activity:7534749815512129536/',
+  },
+  {
+    title: 'Application security with coding agents',
+    format: 'Roundtable',
+    date: '2026-11-30',
+    place: 'Las Vegas',
+    desc: 'Co-hosted with AWS’s Matthew Bretan at re:Invent, covering Codex Security and AWS Continuum.',
+    link: 'https://www.linkedin.com/feed/update/urn:li:activity:7533588481982455808/',
   },
   // The EY host's post about Codex Day names Michael's tech session but gives
   // no title or day, so the entry takes the event's name and first day.
@@ -83,7 +87,7 @@ const appearances: Appearance[] = [
     date: '2026-10-14',
     place: 'San Francisco',
     desc: 'Hosted by Snyk the day before the AI Security Summit.',
-    link: 'https://luma.com/snyk-y9pl',
+    link: 'https://snyk.io/blog/ai-security-panel-unfiltered/',
   },
   {
     title: 'The Compounding Intelligence Race',
@@ -105,6 +109,14 @@ const appearances: Appearance[] = [
     place: 'Las Vegas',
     desc: 'The public launch of the OWASP Agentic Skills Top 10, during Black Hat USA.',
     link: 'https://blackhat.com/us-26/sponsored-sessions/schedule/index.html#skill-issue-an-opening-panel-for-the-owasp-top-10-for-agentic-skills-initiative-56078',
+  },
+  {
+    title: 'Skill Issue: Inside the OWASP Top 10 for Agentic Skills',
+    format: 'Fireside chat',
+    date: '2026-08-03',
+    place: 'Las Vegas',
+    desc: 'With Ken Huang and Yair Saban at the Polaris Collective’s Punk Rock Museum event.',
+    link: 'https://www.linkedin.com/posts/bhavyagpt_skills-are-the-fastest-growing-attack-surface-activity-7490123882679603200-RbYj',
   },
   // SecTor ran two Arsenal Lab slots and two Arsenal station demos; this links
   // the first. Black Hat's presenter-page anchors resolve only through
