@@ -16,8 +16,8 @@
     "renderer": [
       {
         "name": "next",
-        "version": "16.4.6",
-        "integrity": "sha512-QZJiYhaZLJMo2KpkQGQIwvmd79WVsAWeYIU554a8d7zArS3si/IRy3lBNV/rtYhE70oLwdLYhPAXLPx8HwcwtA=="
+        "version": "16.5.0",
+        "integrity": "sha512-L3GsRCRxyxzQS7TSkr/rHY65hUg7v/GdHEhyHuXJ0SSFkCTbL492gk2OUUVZc6+2hIUIdn6WTaFuTH+LogRFNw=="
       },
       {
         "name": "react",
@@ -26,12 +26,12 @@
       },
       {
         "name": "sharp",
-        "version": "0.35.5",
-        "integrity": "sha512-Ywn4OnzGukp7CDMrp08RQ50YKmuwG47brZgIVPTvBaaAfQlRlygrRqSrxdCiL9M+LlzLBiJ68IR1QqvzHyjC7g=="
+        "version": "0.35.6",
+        "integrity": "sha512-6MTx2/BiKtKIqmYG49Rovjaw9pSk/CM8w4Dy6gMCPFKw+ZpK/icwIJQnEGlkIzCR+HS4arUBzxNM6sE9CgNyeA=="
       }
     ]
   },
-  "generatorDigest": "6eeba8407be767d11d19d9afb46ab8201bc1b1cc86d8f83702f62c3b4b77bd58",
+  "generatorDigest": "cb05d56b23d829acaa77237f9e3e02eb60a7ea0161a69d0d36ecf63ff2c9e3f3",
   "files": {
     "app/favicon.ico": "1a36375860b595f54b960ae03580627b62b72e20f44f0fb82066686e10ec41e1",
     "app/icon.png": "43291a11cdaa0d3333e6ec55216c112f7a0e5cb3c34c1b05869e00fc98057b5e",
