@@ -11,7 +11,7 @@ import { AUTHOR_NAME } from '@/lib/utils';
 
 const PAGE_TITLE = 'Speaking';
 
-const SPEAKING_DESCRIPTION = `Panels and demos on AI security by ${AUTHOR_NAME}: prompt injection, agent security, and red teaming LLM applications.`;
+const SPEAKING_DESCRIPTION = `Panels, roundtables, and demos on AI security by ${AUTHOR_NAME}: prompt injection, agent security, and red teaming LLM applications.`;
 
 export const metadata: Metadata = createPageMetadata({
   title: PAGE_TITLE,
@@ -47,7 +47,7 @@ export default function SpeakingPage() {
         <section className="projects-group" aria-labelledby="speaking-public">
           <div className="section-header">
             <h2 id="speaking-public" className="section-heading">
-              Public sessions
+              Selected sessions
             </h2>
           </div>
           <ol className="projects-register">
@@ -66,9 +66,9 @@ export default function SpeakingPage() {
             </h2>
           </div>
           <p className="page-prose">
-            I also run closed-door sessions with security and engineering teams
-            on behalf of OpenAI, which aren’t listed here. If you’re organizing
-            an event or working on the same problems,{' '}
+            Beyond the sessions listed here, I run many closed-door sessions
+            with security and engineering teams on behalf of OpenAI. If you’re
+            organizing an event or working on the same problems,{' '}
             <Link href="/contact/">get in touch</Link>.
           </p>
         </section>

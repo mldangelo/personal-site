@@ -1,24 +1,15 @@
-/**
- * Public appearances: panels, talks, and demos with an organiser's own record.
- *
- * The record is credible only if a reader can check it, so every entry links
- * the organiser's own page or post for the session, and it should name
- * Michael. Where an organiser's published lineup is stale, the entry says so
- * in a comment rather than linking something unofficial. Closed-door
- * sessions, run on behalf of OpenAI, are mentioned on the page but never
- * listed here.
- */
+/** Selected speaking appearances with public records. */
 
 /**
  * The format as the organiser billed it. An Arsenal Lab is a hands-on tool
  * demonstration, not a talk; extend this union rather than stretch a label.
  */
-type AppearanceFormat = 'Panel' | 'Arsenal Lab' | 'Tech session';
+type AppearanceFormat = 'Panel' | 'Arsenal Lab' | 'Tech session' | 'Roundtable';
 
 export interface Appearance {
   /**
-   * The session's own title, or the event's name when the session was a demo
-   * of a tool or its host published no title.
+   * The session's own title when published, or a description of the session
+   * or event.
    */
   title: string;
   format: AppearanceFormat;
@@ -28,11 +19,45 @@ export interface Appearance {
   place: string;
   /** What the title and format leave out: the host, the event, who else. */
   desc: string;
-  /** The organiser's own record of the session, naming Michael. */
+  /** The public record of the session. */
   link: string;
 }
 
 const appearances: Appearance[] = [
+  // AWS's guide names the session lead, Chet Kapoor. The attendee recap
+  // records Michael on the panel: dev.classmethod.jp/articles/reinvent2026-report-sec001/
+  {
+    title: 'The Future of Security',
+    format: 'Panel',
+    date: '2026-12-03',
+    place: 'Las Vegas',
+    desc: 'Mainstage panel at AWS re:Invent Security Day with Evan McHenry, Derek Bush, and Sunil Potti.',
+    link: 'https://aws.amazon.com/events/reinvent/sessions/security-focus/',
+  },
+  {
+    title: 'Building AI agents you can trust: From models to supply chain',
+    format: 'Panel',
+    date: '2026-12-01',
+    place: 'Las Vegas',
+    desc: 'At AWS re:Invent’s Startup Plaza with Jean Malha (AWS), Andy Berman (Runlayer), and Yair Saban (Air).',
+    link: 'https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=Michael%20D%27Angelo',
+  },
+  {
+    title: 'Application security with coding agents',
+    format: 'Roundtable',
+    date: '2026-12-01',
+    place: 'Las Vegas',
+    desc: 'Co-hosted with AWS’s Matthew Bretan at re:Invent, covering Codex Security and AWS Continuum.',
+    link: 'https://www.linkedin.com/feed/update/urn:li:activity:7533588481982455808/',
+  },
+  {
+    title: 'AWS security partner roundtable',
+    format: 'Roundtable',
+    date: '2026-12-01',
+    place: 'Las Vegas',
+    desc: 'At re:Invent with AWS security partners, discussing OpenAI cyber models on Amazon Bedrock.',
+    link: 'https://www.linkedin.com/feed/update/urn:li:activity:7534749815512129536/',
+  },
   // The EY host's post about Codex Day names Michael's tech session but gives
   // no title or day, so the entry takes the event's name and first day.
   {
