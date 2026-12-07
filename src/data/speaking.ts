@@ -58,6 +58,16 @@ const appearances: Appearance[] = [
     desc: 'At re:Invent with AWS security partners, discussing OpenAI cyber models on Amazon Bedrock.',
     link: 'https://www.linkedin.com/feed/update/urn:li:activity:7534749815512129536/',
   },
+  // Michael confirmed the booth session. The date is the first day of Wiz's
+  // published re:Invent program.
+  {
+    title: 'Wiz at AWS re:Invent',
+    format: 'Tech session',
+    date: '2026-11-30',
+    place: 'Las Vegas',
+    desc: 'At booth #1385 in The Venetian expo hall.',
+    link: 'https://www.wiz.io/events/wiz-at-reinvent',
+  },
   // The EY host's post about Codex Day names Michael's tech session but gives
   // no title or day, so the entry takes the event's name and first day.
   {
