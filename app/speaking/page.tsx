@@ -66,9 +66,10 @@ export default function SpeakingPage() {
             </h2>
           </div>
           <p className="page-prose">
-            I also run closed-door sessions with security and engineering teams
-            on behalf of OpenAI. If you’re organizing an event or working on the
-            same problems, <Link href="/contact/">get in touch</Link>.
+            Beyond the sessions listed here, I run many closed-door sessions
+            with security and engineering teams on behalf of OpenAI. If you’re
+            organizing an event or working on the same problems,{' '}
+            <Link href="/contact/">get in touch</Link>.
           </p>
         </section>
       </div>
