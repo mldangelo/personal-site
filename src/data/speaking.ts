@@ -97,19 +97,6 @@ const appearances: Appearance[] = [
     desc: "At ScaleUp:AI, Insight Partners' AI conference.",
     link: 'https://events.bizzabo.com/815197/agenda/session/1966885',
   },
-  // Black Hat's listing still shows the lineup it published before the panel
-  // and omits Michael, who was on it. It is the only official record of the
-  // session, so it is linked anyway; the OWASP project page does not mention
-  // the panel at all.
-  {
-    title:
-      'Skill Issue: An Opening Panel for the OWASP Top 10 for Agentic Skills Initiative',
-    format: 'Panel',
-    date: '2026-08-05',
-    place: 'Las Vegas',
-    desc: 'The public launch of the OWASP Agentic Skills Top 10, during Black Hat USA.',
-    link: 'https://blackhat.com/us-26/sponsored-sessions/schedule/index.html#skill-issue-an-opening-panel-for-the-owasp-top-10-for-agentic-skills-initiative-56078',
-  },
   {
     title: 'Skill Issue: Inside the OWASP Top 10 for Agentic Skills',
     format: 'Fireside chat',
