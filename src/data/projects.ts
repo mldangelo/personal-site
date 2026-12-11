@@ -78,8 +78,8 @@ const data: Project[] = [
     link: 'https://openai.com/business/solutions/cybersecurity/',
     sourceWork: 'OpenAI',
     // Michael's involvement began with his OpenAI role. The public research
-    // preview launched three days earlier; month-precision UI shows Mar 2026.
-    date: '2026-03-09',
+    // preview launched earlier that month; month-precision UI shows Mar 2026.
+    date: '2026-03-17',
     ongoing: true,
     desc: 'Securing AI systems and applying AI to software security at OpenAI — using models to find and fix vulnerabilities in code.',
     status: 'shipped',

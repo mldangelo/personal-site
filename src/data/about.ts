@@ -60,7 +60,7 @@ Ask me in person for other stories that I'm afraid to share with the internet.
 - I have a list of thousands of ideas, like creating matching bow ties for cats and humans.
 - I almost always have a sketchbook with me and a [01 Sakura Pigma Micron Pen](https://www.sakuraofamerica.com/product/pigma-micron/).
 - I can't locate every country on a map.
-- I operate a [small angel fund](https://skepticalinvestments.biz/) with terrible returns.
+- I operate a [small venture fund](https://skepticalinvestments.biz/) with terrible returns.
 - I break about 30 traffic laws on a skateboard or [bicycle](https://www.citibikenyc.com/) every single day.
 - I stack-rank coffee shops, restaurants, and every dog I see in New York and San Francisco.
 - I added this page because many people complained that my site was just my resume.

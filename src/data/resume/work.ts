@@ -20,7 +20,7 @@ const work: Position[] = [
     name: 'OpenAI',
     position: 'Member of the Technical Staff',
     url: 'https://openai.com',
-    startDate: '2026-03-09',
+    startDate: '2026-03-17',
     summary: `Building Promptfoo and other cyber products at OpenAI, with a focus on securing AI systems and applying AI to software security.`,
   },
   {
@@ -49,7 +49,7 @@ const work: Position[] = [
     endDate: '2024-07-01',
     summary: `Smile ID provides ML-powered identity verification APIs used by banks, fintechs, and
     telcos across Africa. Promoted from Director to VP Engineering to VP Engineering & Head of AI within one year,
-    leading teams building APIs that now process hundreds of millions of identity checks.`,
+    leading teams that built APIs processing hundreds of millions of identity checks.`,
     highlights: [
       'Owned engineering org design, headcount planning, and hiring across backend and ML teams, growing to 20+ engineers.',
       'Transformed engineering velocity from weekly releases to continuous deployment, migrating to TypeScript, adding tests in CI, and leading ceremonies.',
@@ -64,7 +64,7 @@ const work: Position[] = [
     url: 'https://skepticalinvestments.biz',
     startDate: '2017-04-01',
     commitment: 'part-time',
-    summary: `Skeptical Investments is a micro-VC fund focused on early-stage technical founders,
+    summary: `Skeptical Investments is a small venture fund focused on early-stage technical founders,
     with investments in ML, infrastructure, and space startups.`,
     highlights: [
       'Created InstaSafe, a tool that automates YC-standard investment documents.',
@@ -94,7 +94,7 @@ const work: Position[] = [
     url: 'https://matroid.com',
     startDate: '2015-09-01',
     endDate: '2016-06-01',
-    summary: `Matroid is a computer vision platform for creating and deploying detectors, now funded by
+    summary: `Matroid is a computer vision platform for creating and deploying detectors, later funded by
     <a href='https://www.nea.com'>NEA</a> and <a href='https://www.accel.com'>Accel</a>. I co-founded
     the company and built the initial product through our first fundraise.`,
     highlights: [
