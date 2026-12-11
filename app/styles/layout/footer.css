@@ -106,10 +106,14 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0.5rem 1.25rem;
+  gap: 0 1.25rem;
+  margin-block: -0.25rem;
 }
 
+/* The row gap is padding on the links, so a wrapped row's touch targets
+   meet instead of leaving a dead strip between them. */
 .footer-links a {
+  padding-block: 0.25rem;
   font-family: var(--font-display);
   font-size: var(--text-ui);
   font-weight: var(--font-weight-medium);
