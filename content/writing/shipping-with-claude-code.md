@@ -1,7 +1,7 @@
 ---
 title: What I learned shipping 1,000+ PRs with Claude Code
 date: '2026-01-03'
-updated: '2026-11-19'
+updated: '2026-12-11'
 description: 'Notes from using Claude Code in parallel git worktrees: Plan Mode, ultrathink, verification loops, and Chrome automation.'
 image: /images/writing/api-costs-july-2025.webp
 imageAlt: 'Anthropic API costs for July 2025 showing $9,986.20 in token usage'
@@ -13,13 +13,13 @@ I spend most of my time building [Promptfoo](https://github.com/promptfoo/prompt
 
 ![Anthropic API costs for July 2025 showing $9,986.20 in token usage](/images/writing/api-costs-july-2025.webp 'In July 2025, I used $9,986.20 of Anthropic API credits for interactive development.')
 
-Anthropic gave us a generous credit grant for Promptfoo, so this didn't actually cost us anything, but I'm grateful for their support. At that usage volume, switching to a Max subscription made sense. I now run two Max subscriptions because I hit the weekly usage limits on a single account.
+Anthropic gave us a generous credit grant for Promptfoo, so this didn't actually cost us anything, but I'm grateful for their support. At that usage volume, switching to a Max subscription made sense. I run two Max subscriptions because I hit the weekly usage limits on a single account.
 
-Over the course of 2025, I've merged 1,000+ PRs to Promptfoo using this approach. What follows are notes on what I've learned about making parallel agents work in practice.
+Over the course of 2025, I merged 1,000+ PRs to Promptfoo using this approach. What follows is a snapshot of that setup as of January 2026, with notes on what I learned about making parallel agents work in practice. I have since [mostly switched to the Codex desktop app](/writing/why-i-mostly-switched-from-claude-code-to-codex-desktop-app/).
 
 ## My setup
 
-Here's what I'm currently running:
+Here's what I'm running as of January 2026:
 
 - **Two Max subscriptions.** I hit weekly limits on one account when I'm running multiple long sessions, so I rotate between two accounts. At my usage, Max pricing is materially cheaper than paying API rates for interactive dev.
 - **Ghostty with six panes + notifications.** Four panes are independent working copies of the same repo (git worktrees), plus two panes for other projects. I rely on Ghostty's bell/attention notifications as a scheduler: when a pane "dings," I either merge the diff or push it back with one follow-up.
@@ -94,7 +94,7 @@ Example:
 ultrathink: audit this diff for security issues and behavior changes
 ```
 
-In Claude Code 2.0 (2.0.76 when I wrote this), `ultrathink` is the keyword that allocates a per-request thinking budget of 31,999 tokens. Other phrases like "think hard" read like emphasis, but they don't allocate thinking tokens. This only works as described when `MAX_THINKING_TOKENS` is not set; if you've set that environment variable, it overrides the per-request `ultrathink` behavior. Newer models reason adaptively instead of on a fixed budget, and there `ultrathink` [asks for deeper reasoning on that turn](https://code.claude.com/docs/en/model-config).
+In Claude Code 2.0 (2.0.76 when I wrote this), `ultrathink` is the keyword that allocates a per-request thinking budget of 31,999 tokens. Other phrases like "think hard" read like emphasis, but they don't allocate thinking tokens. This only works as described when `MAX_THINKING_TOKENS` is not set; if you've set that environment variable, it overrides the per-request `ultrathink` behavior. Models released since then reason adaptively instead of on a fixed budget, and there `ultrathink` [asks for deeper reasoning on that turn](https://code.claude.com/docs/en/model-config).
 
 ## Examples of what this enables
 
@@ -132,7 +132,7 @@ Different model families seem to have different blind spots:
 - Codex catches edge cases and type inconsistencies that Claude misses
 - Gemini flags structural issues and suggests simpler alternatives
 
-Claude recently refactored an authentication flow and the tests passed. Gemini pointed out that the new code changed the error messages returned to clients, which would break existing error handling in our frontend. Claude's tests hadn't covered that contract.
+In one case, Claude refactored an authentication flow and the tests passed. Gemini pointed out that the new code changed the error messages returned to clients, which would break existing error handling in our frontend. Claude's tests hadn't covered that contract.
 
 For substantial changes (large refactors, accessibility improvements, performance work) I run a second agent as a verifier. The task isn't complete until both the implementation and verification pass in a clean worktree.
 
@@ -176,7 +176,7 @@ The lower friction has also changed how I work. I'll fix bugs during customer ca
 
 What makes this work is the convergence: native browser integration (`--chrome`), extended thinking (`ultrathink`), cross-model verification, and tight feedback loops from type checkers and tests. Individually these are useful. Together they change what's practical to build.
 
-Right now, the practical win is straightforward: parallel sessions with fast verifiers and explicit ownership beats single-session prompting.
+As of January 2026, the practical win is straightforward: parallel sessions with fast verifiers and explicit ownership beats single-session prompting.
 
 ---
 

@@ -68,14 +68,14 @@
     {
       "slug": "why-i-mostly-switched-from-claude-code-to-codex-desktop-app",
       "path": "/og/writing/why-i-mostly-switched-from-claude-code-to-codex-desktop-app.png",
-      "title": "Why I Mostly Switched From Claude Code to the Codex Desktop App",
+      "title": "Why I mostly switched from Claude Code to the Codex desktop app",
       "description": "How the Codex desktop app became my default coding workspace, and where Claude Code still wins.",
       "date": "2026-07-30",
       "dateLabel": "July 30, 2026",
       "readout": [
         {
           "label": "Words",
-          "value": "2,623"
+          "value": "2,622"
         },
         {
           "label": "Unique external links",
@@ -86,7 +86,7 @@
           "value": "12 min"
         }
       ],
-      "imageDigest": "85fe621c1acdac8c0e9ce871c91bdc69223b825abca4e3975e1a9fd989dc6761"
+      "imageDigest": "efb8ce75b54adf600526978aa68b2a8063dc2d2a4426b0925d564fdd14419a9a"
     },
     {
       "slug": "claude-code-outage",
@@ -144,7 +144,7 @@
       "readout": [
         {
           "label": "Words",
-          "value": "2,025"
+          "value": "2,053"
         },
         {
           "label": "Unique external links",
@@ -155,7 +155,7 @@
           "value": "9 min"
         }
       ],
-      "imageDigest": "d53201d5abcdf6a5ffe0e1dcd03ba7e5f184c12d363e48e92d78fa147bd10500"
+      "imageDigest": "9dc19014bf02d4e9b17e5aa5c64e7b2d96e6552486e1402a56ce7f89fb32d70f"
     }
   ]
 }

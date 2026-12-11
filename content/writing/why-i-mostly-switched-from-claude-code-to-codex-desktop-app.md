@@ -1,12 +1,13 @@
 ---
-title: Why I Mostly Switched From Claude Code to the Codex Desktop App
+title: Why I mostly switched from Claude Code to the Codex desktop app
 date: '2026-07-30'
+updated: '2026-12-11'
 description: 'How the Codex desktop app became my default coding workspace, and where Claude Code still wins.'
 ---
 
 I now start most coding sessions in the Codex desktop app.
 
-A few months ago, I wrote about [shipping with Claude Code](/writing/shipping-with-claude-code/). That post describes the setup I had then: multiple Ghostty panes, several git worktrees, Claude doing implementation, Codex and Gemini checking the work, browser automation for UI testing, and a fair amount of manual coordination. It worked. I was the coordination layer.
+In January 2026, I wrote about [shipping with Claude Code](/writing/shipping-with-claude-code/). That post describes the setup I had then: multiple Ghostty panes, several git worktrees, Claude doing implementation, Codex and Gemini checking the work, browser automation for UI testing, and a fair amount of manual coordination. It worked. I was the coordination layer.
 
 Disclosure: I work at OpenAI, and I have shipped a few small PRs into Codex. I am writing here in a personal capacity. Anthropic provides me with a complimentary Claude Code Max account, and I am grateful for it. Claude Code is still an excellent tool, and I still use it daily for some tasks. The category is moving quickly. The workflow below is the setup I was using in June 2026; the availability timeline is updated through July 1.
 
