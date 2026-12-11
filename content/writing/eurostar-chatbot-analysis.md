@@ -1,8 +1,8 @@
 ---
 title: Notes on the Eurostar chatbot "vulnerability" report
 date: '2026-01-05'
-updated: '2026-11-17'
-description: Looking at what makes something a vulnerability versus a hardening opportunity in LLM applications.
+updated: '2026-12-11'
+description: What makes something a vulnerability rather than a hardening opportunity in LLM applications.
 ---
 
 _I work on [Promptfoo](https://github.com/promptfoo/promptfoo), an open-source LLM red teaming tool._
@@ -38,7 +38,7 @@ This is a client-trust issue. The question is: what does bypassing the guardrail
 
 Standard prompt injection extracted the system prompt. The post frames this as "information disclosure" but also notes that prompt injection here did not expose other users' data.
 
-The industry trend is moving away from treating prompts as secrets. Anthropic publishes system prompts for Claude's consumer apps. xAI publishes Grok prompts on GitHub. The meaningful question is: what can someone do with that knowledge? In this case, nothing beyond what's already possible.
+The industry is moving away from treating prompts as secrets. Anthropic publishes system prompts for Claude's consumer apps. xAI publishes Grok prompts on GitHub. The meaningful question is: what can someone do with that knowledge? In this case, nothing beyond what's already possible.
 
 ### 3. HTML rendering without sanitization
 

@@ -84,7 +84,7 @@ const work: Position[] = [
       'Co-founded Arthena and led technical strategy; sat on board and led fundraising, including debt financing for a 9-figure investment vehicle in the auction guarantee market.',
       'Built and managed a cross-functional team of 20 engineers, data scientists, and analysts.',
       'Built data pipelines, quantitative research tools, and visualization systems to scale investment research and augment analyst decision-making.',
-      'Developed valuation models on irregularly-sampled time series using graph embeddings, probabilistic forecasting with calibrated prediction intervals, and online learning with walk-forward validation.',
+      'Developed valuation models on irregularly sampled time series using graph embeddings, probabilistic forecasting with calibrated prediction intervals, and online learning with walk-forward validation.',
       'Designed a microservices architecture for data collection, feature engineering, backtesting, and reporting.',
     ],
   },
