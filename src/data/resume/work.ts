@@ -94,7 +94,7 @@ const work: Position[] = [
     url: 'https://matroid.com',
     startDate: '2015-09-01',
     endDate: '2016-06-01',
-    summary: `Matroid is a computer vision platform for creating and deploying detectors, later funded by
+    summary: `Matroid is a computer vision platform for creating and deploying detectors, backed by
     <a href='https://www.nea.com'>NEA</a> and <a href='https://www.accel.com'>Accel</a>. I co-founded
     the company and built the initial product through our first fundraise.`,
     highlights: [
