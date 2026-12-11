@@ -1,12 +1,13 @@
 ---
-title: Why I Mostly Switched From Claude Code to the Codex Desktop App
+title: Why I mostly switched from Claude Code to the Codex desktop app
 date: '2026-07-30'
+updated: '2026-12-11'
 description: 'How the Codex desktop app became my default coding workspace, and where Claude Code still wins.'
 ---
 
 I now start most coding sessions in the Codex desktop app.
 
-A few months ago, I wrote about [shipping with Claude Code](/writing/shipping-with-claude-code/). That post describes the setup I had then: multiple Ghostty panes, several git worktrees, Claude doing implementation, Codex and Gemini checking the work, browser automation for UI testing, and a fair amount of manual coordination. It worked. I was the coordination layer.
+In January 2026, I wrote about [shipping with Claude Code](/writing/shipping-with-claude-code/). That post describes the setup I had then: multiple Ghostty panes, several git worktrees, Claude doing implementation, Codex and Gemini checking the work, browser automation for UI testing, and a fair amount of manual coordination. It worked. I was the coordination layer.
 
 Disclosure: I work at OpenAI, and I have shipped a few small PRs into Codex. I am writing here in a personal capacity. Anthropic provides me with a complimentary Claude Code Max account, and I am grateful for it. Claude Code is still an excellent tool, and I still use it daily for some tasks. The category is moving quickly. The workflow below is the setup I was using in June 2026; the availability timeline is updated through July 1.
 
@@ -78,7 +79,7 @@ Security is the real catch. The moment an agent can read and act on content, tha
 
 Some of this was just operational. Over April, the Claude Code tradeoffs got more visible to me: quota and rate-limit behavior, the third-party harness policy, tokenizer changes, a few incidents. Some I hit myself; some I'm taking from public reports. Anthropic raised Claude Code limits on May 6, which is good for users.
 
-Codex has its own rough edges. High subagent counts burn tokens fast, background work can spray into noisy checks, and the browser and computer-use features need careful permissions. The app has more surface area than a terminal-first tool, so I spend more time deciding which surface should own a task. And once agents were running all day, the unglamorous details started to govern everything: whether the cache behaves, whether permissions are right, whether branches stay isolated, whether a stopped thread resumes cleanly. I watch those far more closely than I did a few months ago.
+Codex has its own rough edges. High subagent counts burn tokens fast, background work can spray into noisy checks, and the browser and computer-use features need careful permissions. The app has more surface area than a terminal-first tool, so I spend more time deciding which surface should own a task. And once agents were running all day, the unglamorous details started to govern everything: whether the cache behaves, whether permissions are right, whether branches stay isolated, whether a stopped thread resumes cleanly. I watch those far more closely than I used to.
 
 ## Where Claude Code still fits
 

@@ -19,6 +19,7 @@ const LIFTED = 'I played a lot of video games.';
 describe('extractLogMarker', () => {
   it.each([
     ['At 7, I played a lot of video games.', { age: 'Age 7' }],
+    ['From 14 to 17, I played a lot of video games.', { age: 'Age 14–17' }],
     ['At 14 - 17, I played a lot of video games.', { age: 'Age 14–17' }],
     ['14 - 17, I played a lot of video games.', { age: 'Age 14–17' }],
     ['At 14–17, I played a lot of video games.', { age: 'Age 14–17' }],

@@ -78,8 +78,8 @@ const data: Project[] = [
     link: 'https://openai.com/business/solutions/cybersecurity/',
     sourceWork: 'OpenAI',
     // Michael's involvement began with his OpenAI role. The public research
-    // preview launched three days earlier; month-precision UI shows Mar 2026.
-    date: '2026-03-09',
+    // preview launched earlier that month; month-precision UI shows Mar 2026.
+    date: '2026-03-17',
     ongoing: true,
     desc: 'Securing AI systems and applying AI to software security at OpenAI — using models to find and fix vulnerabilities in code.',
     status: 'shipped',
@@ -91,7 +91,7 @@ const data: Project[] = [
     sourceWork: 'Promptfoo',
     date: '2024-07-01',
     ongoing: true,
-    desc: 'Started as a developer-first eval tool and grew into a platform for AI security, red-teaming, and compliance: evaluation framework, vulnerability scanning, static analysis, and automated red-teaming. Reached more than 350,000 developers, 130,000 monthly active users, and teams at more than 25% of the Fortune 500 before joining OpenAI in 2026.',
+    desc: 'Started as a developer-first eval tool and grew into a platform for AI security, red teaming, and compliance: evaluation framework, vulnerability scanning, static analysis, and automated red teaming. Reached more than 350,000 developers, 130,000 monthly active users, and teams at more than 25% of the Fortune 500 before joining OpenAI in 2026.',
     status: 'shipped',
   },
   {

@@ -10,7 +10,7 @@ import { publishedMarkdown } from '@/lib/published-markdown.mjs';
 import { profilePageNode, sectionPageNodes } from '@/lib/schema';
 import { AUTHOR_NAME } from '@/lib/utils';
 
-const ABOUT_DESCRIPTION = `Learn about ${AUTHOR_NAME} - ${profile.role} at ${profile.employer} and builder across AI, security, and infrastructure.`;
+const ABOUT_DESCRIPTION = `About ${AUTHOR_NAME}, ${profile.role} at ${profile.employer} and a builder across AI, security, and infrastructure.`;
 
 const pageMetadata = createPageMetadata({
   title: 'About',

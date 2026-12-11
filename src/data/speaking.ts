@@ -52,7 +52,7 @@ const appearances: Appearance[] = [
     format: 'Panel',
     date: '2026-12-01',
     place: 'Las Vegas',
-    desc: 'At AWS re:Invent’s Startup Plaza with Jean Malha (AWS), Andy Berman (Runlayer), and Yair Saban (AIR).',
+    desc: "At AWS re:Invent's Startup Plaza with Jean Malha (AWS), Andy Berman (Runlayer), and Yair Saban (AIR).",
     link: 'https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=SUP301',
   },
   {
@@ -68,7 +68,7 @@ const appearances: Appearance[] = [
     format: 'Roundtable',
     date: '2026-11-30',
     place: 'Las Vegas',
-    desc: 'Co-hosted with AWS’s Matthew Bretan at re:Invent, covering Codex Security and AWS Continuum.',
+    desc: "Co-hosted with AWS's Matthew Bretan at re:Invent, covering Codex Security and AWS Continuum.",
     link: 'https://www.linkedin.com/feed/update/urn:li:activity:7533588481982455808/',
   },
   // The EY host's post about Codex Day names Michael's tech session but gives
@@ -78,7 +78,7 @@ const appearances: Appearance[] = [
     format: 'Tech session',
     date: '2026-10-26',
     place: 'Bengaluru',
-    desc: 'At EY’s two-day Codex event, held in person and online.',
+    desc: "At EY's two-day Codex event, held in person and online.",
     link: 'https://www.linkedin.com/posts/lince_incredible-momentum-at-ey-x-openai-codex-ugcPost-7521395817572638720-0Ycx/',
   },
   {
@@ -102,7 +102,7 @@ const appearances: Appearance[] = [
     format: 'Fireside chat',
     date: '2026-08-03',
     place: 'Las Vegas',
-    desc: 'With Ken Huang and Yair Saban at the Polaris Collective’s Punk Rock Museum event.',
+    desc: "With Ken Huang and Yair Saban at the Polaris Collective's Punk Rock Museum event.",
     link: 'https://www.linkedin.com/posts/bhavyagpt_skills-are-the-fastest-growing-attack-surface-activity-7490123882679603200-RbYj',
   },
   // SecTor ran two Arsenal Lab slots and two Arsenal station demos; this links

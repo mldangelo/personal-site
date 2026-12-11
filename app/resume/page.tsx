@@ -22,7 +22,7 @@ import { AUTHOR_NAME, SITE_URL } from '@/lib/utils';
 
 const resumeMetadata = createPageMetadata({
   title: 'Resume',
-  description: `${AUTHOR_NAME}'s Resume. OpenAI, Promptfoo, Smile ID, Arthena, Matroid, Stanford ICME, YC alum.`,
+  description: `${AUTHOR_NAME}'s resume: OpenAI, Promptfoo, Smile ID, Arthena, and Matroid. Stanford ICME and YC alum.`,
   path: '/resume/',
 });
 

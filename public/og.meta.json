@@ -68,14 +68,14 @@
     {
       "slug": "why-i-mostly-switched-from-claude-code-to-codex-desktop-app",
       "path": "/og/writing/why-i-mostly-switched-from-claude-code-to-codex-desktop-app.png",
-      "title": "Why I Mostly Switched From Claude Code to the Codex Desktop App",
+      "title": "Why I mostly switched from Claude Code to the Codex desktop app",
       "description": "How the Codex desktop app became my default coding workspace, and where Claude Code still wins.",
       "date": "2026-07-30",
       "dateLabel": "July 30, 2026",
       "readout": [
         {
           "label": "Words",
-          "value": "2,623"
+          "value": "2,619"
         },
         {
           "label": "Unique external links",
@@ -86,7 +86,7 @@
           "value": "12 min"
         }
       ],
-      "imageDigest": "85fe621c1acdac8c0e9ce871c91bdc69223b825abca4e3975e1a9fd989dc6761"
+      "imageDigest": "76de75cbb82b825655f000c5705a35fb0148cf6ecec20b995672e1ceadf6104f"
     },
     {
       "slug": "claude-code-outage",
@@ -115,13 +115,13 @@
       "slug": "eurostar-chatbot-analysis",
       "path": "/og/writing/eurostar-chatbot-analysis.png",
       "title": "Notes on the Eurostar chatbot \"vulnerability\" report",
-      "description": "Looking at what makes something a vulnerability versus a hardening opportunity in LLM applications.",
+      "description": "What makes something a vulnerability rather than a hardening opportunity in LLM applications.",
       "date": "2026-01-05",
       "dateLabel": "January 5, 2026",
       "readout": [
         {
           "label": "Words",
-          "value": "900"
+          "value": "899"
         },
         {
           "label": "Unique external links",
@@ -132,7 +132,7 @@
           "value": "4 min"
         }
       ],
-      "imageDigest": "e68743f7b2bd56e422a2494be4500db37110819274eb9875ab2e5ba4d9927e76"
+      "imageDigest": "cc028e77aa4e6203aa81b3a4287e1882e9935b72ab67d637894b48dde833f293"
     },
     {
       "slug": "shipping-with-claude-code",
@@ -144,7 +144,7 @@
       "readout": [
         {
           "label": "Words",
-          "value": "2,025"
+          "value": "2,053"
         },
         {
           "label": "Unique external links",
@@ -155,7 +155,7 @@
           "value": "9 min"
         }
       ],
-      "imageDigest": "d53201d5abcdf6a5ffe0e1dcd03ba7e5f184c12d363e48e92d78fa147bd10500"
+      "imageDigest": "9dc19014bf02d4e9b17e5aa5c64e7b2d96e6552486e1402a56ce7f89fb32d70f"
     }
   ]
 }
