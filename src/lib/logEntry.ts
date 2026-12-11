@@ -35,9 +35,10 @@ const LEADING_PATTERNS: Array<{
   pattern: RegExp;
   read: (match: RegExpMatchArray) => Pick<LogMarker, 'age' | 'year'>;
 }> = [
-  // "At 14 - 17, I played a lot of video games." / "14 - 17, I played …"
+  // "From 14 to 17, I played a lot of video games." / "At 14 - 17, I played …"
   {
-    pattern: /^(?:At\s+)?(\d{1,2})\s*[-–—]\s*(\d{1,2}),\s+/i,
+    pattern:
+      /^(?:(?:At|From)\s+)?(\d{1,2})\s*(?:[-–—]|\bto\b)\s*(\d{1,2}),\s+/i,
     read: (m) => ({ age: `Age ${m[1]}–${m[2]}` }),
   },
   // "At 7, I discovered the mini-games hidden in Microsoft Office."

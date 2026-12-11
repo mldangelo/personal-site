@@ -75,7 +75,7 @@
       "readout": [
         {
           "label": "Words",
-          "value": "2,622"
+          "value": "2,619"
         },
         {
           "label": "Unique external links",
@@ -86,7 +86,7 @@
           "value": "12 min"
         }
       ],
-      "imageDigest": "efb8ce75b54adf600526978aa68b2a8063dc2d2a4426b0925d564fdd14419a9a"
+      "imageDigest": "76de75cbb82b825655f000c5705a35fb0148cf6ecec20b995672e1ceadf6104f"
     },
     {
       "slug": "claude-code-outage",
