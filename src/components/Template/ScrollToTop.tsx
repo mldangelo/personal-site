@@ -4,7 +4,8 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 
 /**
- * Scrolls to top on route changes.
+ * Scrolls to top on route changes, unless the new address names a fragment:
+ * Next has already scrolled to that target, and a reset would undo it.
  *
  * Next leaves the scroll position alone when the incoming page's `<main>` is
  * already in view, and under a fixed header that is the case whenever the page
@@ -33,7 +34,9 @@ export default function ScrollToTop() {
       return;
     }
 
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
 
     if (document.activeElement === document.body) {
       document.querySelector('main')?.focus({ preventScroll: true });

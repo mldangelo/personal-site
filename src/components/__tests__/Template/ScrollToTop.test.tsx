@@ -39,4 +39,23 @@ describe('ScrollToTop', () => {
 
     expect(document.activeElement).toBe(control);
   });
+
+  it('leaves the scroll position to a fragment in the new address', () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    pathname = '/';
+    const { rerender } = render(<Page />);
+
+    window.history.replaceState(null, '', '/resume/#skills');
+    pathname = '/resume/';
+    rerender(<Page />);
+    expect(scrollTo).not.toHaveBeenCalled();
+
+    window.history.replaceState(null, '', '/about/');
+    pathname = '/about/';
+    rerender(<Page />);
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
+
+    scrollTo.mockRestore();
+    window.history.replaceState(null, '', '/');
+  });
 });
