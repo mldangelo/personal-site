@@ -33,7 +33,7 @@ const skills: Skill[] = [
     category: ['ML Engineering'],
   },
   {
-    title: 'AI Red-teaming',
+    title: 'AI Red Teaming',
     competency: 5,
     category: ['ML Engineering'],
   },

@@ -30,7 +30,7 @@ const work: Position[] = [
     startDate: '2024-07-01',
     endDate: '2026-03-09',
     summary: `Promptfoo started as a developer-first eval tool and grew into a platform
-    for AI security, red-teaming, and compliance. It reached more than 350,000 developers, 130,000
+    for AI security, red teaming, and compliance. It reached more than 350,000 developers, 130,000
     monthly active users, and teams at more than 25% of the Fortune 500 before joining OpenAI in 2026.`,
     highlights: [
       'Owned company-wide technical strategy and product roadmap across open-source adoption, commercial product, and research investments.',
@@ -38,7 +38,7 @@ const work: Position[] = [
       'Helped turn Promptfoo from an open-source eval tool into an enterprise AI security product used by large companies and frontier labs.',
       'Built and scaled the company from founding to 23 people across engineering, GTM, and operations.',
       'Led technical due diligence and fundraising through $23.4M in venture financing from Insight Partners and Andreessen Horowitz.',
-      'Led development of core evaluation framework, vulnerability scanning, static analysis, and automated red-teaming capabilities.',
+      'Led development of core evaluation framework, vulnerability scanning, static analysis, and automated red teaming capabilities.',
     ],
   },
   {
@@ -47,7 +47,7 @@ const work: Position[] = [
     url: 'https://smile.id',
     startDate: '2022-01-01',
     endDate: '2024-07-01',
-    summary: `Smile Identity provides ML-powered identity verification APIs used by banks, fintechs, and
+    summary: `Smile ID provides ML-powered identity verification APIs used by banks, fintechs, and
     telcos across Africa. Promoted from Director to VP Engineering to VP Engineering & Head of AI within one year,
     leading teams building APIs that now process hundreds of millions of identity checks.`,
     highlights: [
@@ -77,9 +77,9 @@ const work: Position[] = [
     url: 'https://www.ycombinator.com/companies/arthena',
     startDate: '2014-01-01',
     endDate: '2022-01-01',
-    summary: `Arthena was a quantitative art investment platform backed by <a href='https://www.anthemis.com/'>Anthemis</a>,
+    summary: `Arthena was a quantitative art-investment platform backed by <a href='https://www.anthemis.com/'>Anthemis</a>,
     <a href='https://foundationcapital.com'>Foundation Capital</a>, and <a href='https://ycombinator.com'>Y Combinator</a>.
-    Built Arthena from idea into a quantitative art-investment platform; Masterworks later acquired the company in 2023.`,
+    Built the company from an idea; Masterworks later acquired it in 2023.`,
     highlights: [
       'Co-founded Arthena and led technical strategy; sat on board and led fundraising, including debt financing for a 9-figure investment vehicle in the auction guarantee market.',
       'Built and managed a cross-functional team of 20 engineers, data scientists, and analysts.',

@@ -91,7 +91,7 @@ const data: Project[] = [
     sourceWork: 'Promptfoo',
     date: '2024-07-01',
     ongoing: true,
-    desc: 'Started as a developer-first eval tool and grew into a platform for AI security, red-teaming, and compliance: evaluation framework, vulnerability scanning, static analysis, and automated red-teaming. Reached more than 350,000 developers, 130,000 monthly active users, and teams at more than 25% of the Fortune 500 before joining OpenAI in 2026.',
+    desc: 'Started as a developer-first eval tool and grew into a platform for AI security, red teaming, and compliance: evaluation framework, vulnerability scanning, static analysis, and automated red teaming. Reached more than 350,000 developers, 130,000 monthly active users, and teams at more than 25% of the Fortune 500 before joining OpenAI in 2026.',
     status: 'shipped',
   },
   {
