@@ -1,7 +1,8 @@
 /**
- * Whether a nav entry represents the page currently being viewed.
+ * Whether a nav entry represents the page at this address.
  *
- * Shared so the desktop nav and the mobile menu cannot drift.
+ * For the mobile menu, which renders after mount. The header nav hydrates, so
+ * it reads the route tree instead.
  */
 export function isActiveRoute(pathname: string | null, path: string): boolean {
   if (!pathname) return false;

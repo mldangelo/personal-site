@@ -1,10 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useSelectedLayoutSegment } from 'next/navigation';
 
 import routes from '@/data/routes';
-import { isActiveRoute } from '@/lib/routes';
 import { smartQuotes } from '@/lib/typography';
 import { AUTHOR_NAME } from '@/lib/utils';
 
@@ -12,7 +11,11 @@ import Hamburger from './Hamburger';
 import ThemeToggle from './ThemeToggle';
 
 export default function Navigation() {
-  const pathname = usePathname();
+  // The route tree, not the address. The 404 page is exported once and
+  // hydrates at whatever address was asked for, so under `/writing/gone/` the
+  // address names a section the markup does not, and React keeps the markup:
+  // the link then stays unmarked on the section itself.
+  const segment = useSelectedLayoutSegment();
 
   return (
     <header className="site-header">
@@ -31,7 +34,7 @@ export default function Navigation() {
         {routes
           .filter((l) => !l.index && l.primary !== false)
           .map((l) => {
-            const active = isActiveRoute(pathname, l.path);
+            const active = l.path === `/${segment}`;
 
             return (
               <Link
