@@ -104,6 +104,13 @@ describe('PostContent figures', () => {
     expect(html).not.toContain('title="Spend');
   });
 
+  // A title is an attribute, so no text rule ever sees it.
+  it('sets quotes in a caption', () => {
+    expect(markup("![Alt](/og.png \"It's the 'before' run\")\n")).toContain(
+      'It\u2019s the \u2018before\u2019 run</figcaption>',
+    );
+  });
+
   it('keeps the tooltip on an image that stays inline, with no figure', () => {
     const html = markup(
       'Intro.\n\nInline ![Alt](/og.png "Hover") in a line.\n',

@@ -24,6 +24,7 @@ import { planMarkdownHeadingAnchors } from '@/lib/anchors';
 import type { ImageSize } from '@/lib/imageSize';
 import { createElementWithBasePath, smartQuotesRule } from '@/lib/markdown';
 import { isRootRelative, prefixSrcset, splitSrcset } from '@/lib/site-url.mjs';
+import { smartQuotes } from '@/lib/typography';
 import { BASE_PATH, withBasePath } from '@/lib/utils';
 
 interface PostContentProps {
@@ -520,7 +521,7 @@ export default function PostContent({
                   </CaptionedFigure>
                   {image.caption ? (
                     <figcaption className="prose-figcaption">
-                      {image.caption}
+                      {smartQuotes(image.caption)}
                     </figcaption>
                   ) : null}
                 </figure>
