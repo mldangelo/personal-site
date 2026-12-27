@@ -213,7 +213,7 @@ describe('PostContent raw HTML', () => {
     ).toMatch(/<p hidden="" id="note" lang="fr" dir="rtl">Bonjour<\/p>/);
   });
 
-  it('keeps them when the paragraph becomes a figure', () => {
+  it("keeps a raw paragraph's attributes on the figure it becomes", () => {
     const html = markup(
       '<p id="shot" lang="fr" class="wide" style="margin:0"><img src="/og.png" alt="Card"></p>\n',
     );
