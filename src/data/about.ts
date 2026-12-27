@@ -37,7 +37,7 @@ Ask me in person for other stories that I'm afraid to share with the internet.
 - Summer.
 - [Books](https://www.goodreads.com/mdangelo).
 - Colored pencils ([Faber-Castell Polychromos](https://www.faber-castell.com/products/art-and-graphic/polychromos)).
-- Podcasts ([The Daily](https://www.nytimes.com/column/the-daily), [The Ezra Klein Show](https://www.nytimes.com/column/ezra-klein-podcast), [Planet Money](https://www.npr.org/sections/money/), [Dwarkesh Podcast](https://www.dwarkesh.com/about/), [The a16z Show](https://a16z.com/podcasts/a16z-podcast/), [The MAD Podcast with Matt Turck](https://firstmark.com/community/the-mad-podcast/), [Uncapped with Jack Altman](https://podcasts.apple.com/us/podcast/uncapped-with-jack-altman/id1801867202), [Darknet Diaries](https://darknetdiaries.com/), and others).
+- Podcasts ([The Daily](https://www.nytimes.com/column/the-daily), [The Ezra Klein Show](https://www.nytimes.com/column/ezra-klein-podcast), [Planet Money](https://www.npr.org/sections/money/), [Dwarkesh Podcast](https://www.dwarkesh.com/about/), [The a16z Show](https://a16z.com/podcasts/a16z-show/), [The MAD Podcast with Matt Turck](https://firstmark.com/community/the-mad-podcast/), [Uncapped with Jack Altman](https://podcasts.apple.com/us/podcast/uncapped-with-jack-altman/id1801867202), [Darknet Diaries](https://darknetdiaries.com/), and others).
 - [Good design](/).
 - [Photography](https://instagram.com/dangelosaurus).
 
@@ -76,7 +76,7 @@ Ask me in person for other stories that I'm afraid to share with the internet.
 
 # Websites from people I admire
 
-- [Alex Peysakhovich](http://alexpeys.github.io/)
+- [Alex Peysakhovich](https://morelayers.ai/)
 - [Chris Lengerich](https://www.chrislengerich.com/)
 - [Chris Saad](https://www.chrissaad.com/)
 - [Duncan Tomlin](https://duncantomlin.com/)
@@ -90,7 +90,7 @@ Ask me in person for other stories that I'm afraid to share with the internet.
 - [Kristina Monakhova](https://kristinamonakhova.com/)
 - [Noah Trueblood](https://notrueblood.com/)
 - [Ruoxi Wang](http://ruoxiw.com/)
-- [Tom Sachs](https://www.tomsachs.org/)
+- [Tom Sachs](https://www.tomsachs.com/)
 - [Will Holley](https://willholley.com/)
 
 If we are friends and you feel like you belong on this list, you're probably right. Submit a PR, or ask me, and I'll add you.

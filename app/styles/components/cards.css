@@ -297,10 +297,6 @@ a.project-entry:focus-visible .project-entry-external {
   margin: 0;
 }
 
-.daterange-sep {
-  color: var(--color-border-alt);
-}
-
 .daterange-present {
   color: var(--color-signal);
   font-weight: var(--font-weight-medium);

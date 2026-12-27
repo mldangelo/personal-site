@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import SectionNav from '@/components/Template/SectionNav';
-import { createPageMetadata } from '@/lib/metadata';
+import { createPageMetadata, feedAlternates } from '@/lib/metadata';
 import {
   blogNode,
   collectionPageNode,
@@ -24,12 +24,7 @@ export const metadata: Metadata = {
   ...writingMetadata,
   // Spread rather than replace: `alternates` also carries the canonical,
   // which a new object would drop from this page.
-  alternates: {
-    ...writingMetadata.alternates,
-    types: {
-      'application/rss+xml': '/feed.xml',
-    },
-  },
+  alternates: { ...writingMetadata.alternates, ...feedAlternates },
 };
 
 /**

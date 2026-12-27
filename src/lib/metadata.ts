@@ -45,6 +45,15 @@ export const sharedTwitter: Metadata['twitter'] = {
   images: [HOME_CARD_PATH],
 };
 
+/**
+ * The feed, for a reader handed a page instead of `/feed.xml`: the homepage,
+ * the writing index, or a post. A route-level `alternates` replaces the
+ * inherited one, so each of those pages spreads this beside its canonical.
+ */
+export const feedAlternates = {
+  types: { 'application/rss+xml': '/feed.xml' },
+} satisfies Metadata['alternates'];
+
 export function createPageMetadata({
   title,
   description,
