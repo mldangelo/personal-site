@@ -5,11 +5,7 @@
  * demonstration, not a talk; extend this union rather than stretch a label.
  */
 type AppearanceFormat =
-  | 'Panel'
-  | 'Arsenal Lab'
-  | 'Tech session'
-  | 'Roundtable'
-  | 'Fireside chat';
+  'Panel' | 'Arsenal Lab' | 'Tech session' | 'Roundtable' | 'Fireside chat';
 
 export interface Appearance {
   /**
