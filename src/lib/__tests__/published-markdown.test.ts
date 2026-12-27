@@ -54,6 +54,22 @@ describe('publishedMarkdown', () => {
     expect(published).toContain('[read](https://example.com)');
   });
 
+  // A block that spans lines is written back from the parser's own copy of
+  // its source, which is where a comment would otherwise survive.
+  it('drops a comment inside raw HTML that spans lines, and keeps its code', () => {
+    const published = publishedMarkdown(
+      [
+        '<details>',
+        '<summary>Numbers</summary>',
+        '<p>Spend. <!-- nested note --> Write `<!-- shown -->` to hide one.</p>',
+        '</details>',
+      ].join('\n'),
+    );
+
+    expect(published).not.toContain('nested note');
+    expect(published).toContain('`<!-- shown -->`');
+  });
+
   // Raw HTML is written back as authored, so a definition it cites stays.
   it('keeps a definition cited from inside raw HTML', () => {
     expect(

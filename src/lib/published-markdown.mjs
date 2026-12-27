@@ -56,12 +56,15 @@ export function publishedMarkdown(source) {
           if (Array.isArray(value)) item[key] = prune(value);
         }
         // Raw HTML is written back from its source, where a comment is a
-        // comment to the browser too.
+        // comment to the browser too. The parser keeps that source in
+        // internal fields whose minified names change between releases, so
+        // every string the node carries is cleaned, not the fields one
+        // release happens to name.
         if (item.type === RuleType.htmlBlock) {
-          for (const key of ['text', 'h']) {
-            if (typeof item[key] !== 'string') continue;
-            const kept = item[key].replace(COMMENT, '');
-            if (kept !== item[key]) removed = true;
+          for (const [key, value] of Object.entries(item)) {
+            if (key === 'tag' || typeof value !== 'string') continue;
+            const kept = stripInlineComments(value);
+            if (kept !== value) removed = true;
             item[key] = kept;
             verbatim.push(kept.toLowerCase());
           }
