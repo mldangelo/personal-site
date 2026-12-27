@@ -11,10 +11,10 @@ interface EntryProps {
 }
 
 /**
- * The 16:10 frame every thumbnail is cropped to, at twice its largest rendered
- * size.
+ * The 16:10 frame every thumbnail is cropped to, at three times its largest
+ * rendered size.
  */
-const THUMBNAIL = { width: 240, height: 150 } as const;
+const THUMBNAIL = { width: 360, height: 225 } as const;
 
 /**
  * Where a row sits in the page's hierarchy, read from the data rather than
