@@ -477,9 +477,9 @@ export default function PostContent({
               const image =
                 items.length === 1 ? figureImage(items[0], ProseImage) : null;
 
-              // A raw paragraph keeps what its author wrote on it, as the
-              // figure it may become too: `hidden`, an `id` a link targets,
-              // `lang`, `dir`.
+              // A raw paragraph keeps what its author wrote on it, and so
+              // does the figure a lone image makes of it: `hidden`, an `id` a
+              // link targets, `lang`, `dir`.
               if (!image) {
                 return <p {...attributes}>{children}</p>;
               }
