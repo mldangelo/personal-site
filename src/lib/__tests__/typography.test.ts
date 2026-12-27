@@ -55,7 +55,7 @@ describe('typography source', () => {
     // browsers this site targets: 41 kB in each client bundle that imports
     // the helper, for a function that fits in one.
     const source = readFileSync(
-      path.join(process.cwd(), 'src/lib/typography.mjs'),
+      path.join(process.cwd(), 'src/lib/smart-quotes.mjs'),
       'utf8',
     );
     const code = source.replace(/\/\*[\s\S]*?\*\//g, '');

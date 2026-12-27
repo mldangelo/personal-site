@@ -71,7 +71,7 @@ const GENERATOR_SOURCES = [
   'src/lib/post-files.mjs',
   'src/lib/post-frontmatter.mjs',
   'src/lib/share-cards.mjs',
-  'src/lib/typography.mjs',
+  'src/lib/smart-quotes.mjs',
 ];
 
 /**

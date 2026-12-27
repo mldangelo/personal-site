@@ -22,7 +22,7 @@ import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { basename, join } from 'node:path';
 import { createElement as h } from 'react';
-import { smartQuotes } from '../src/lib/typography.mjs';
+import { smartQuotes } from '../src/lib/smart-quotes.mjs';
 import { fontCoverage, uncoveredCharacters } from './lib/font-coverage.mjs';
 import { loadFont } from './lib/fonts.mjs';
 import { requireSharp } from './lib/image-renderer.mjs';
