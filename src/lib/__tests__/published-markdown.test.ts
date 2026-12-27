@@ -82,6 +82,29 @@ describe('publishedMarkdown', () => {
     expect(publishedMarkdown(source)).not.toContain('hidden');
   });
 
+  // Each opener is judged alone: one that code shows is no cover for the next.
+  it.each([
+    [
+      'after an opener that code shows',
+      'Text.[^1]\n\n[^1]: Use `<!--` to start one. <!-- hidden -->',
+    ],
+    [
+      "in a footnote's later paragraph",
+      'Text.[^1]\n\n[^1]: A note.\n\n    More of it. <!-- hidden -->',
+    ],
+  ])('drops a comment %s', (_, source) => {
+    expect(publishedMarkdown(source)).not.toContain('hidden');
+  });
+
+  it('drops a comment that code elsewhere shows whole', () => {
+    const published = publishedMarkdown(
+      '<div>\n\nRaw. <!-- note -->\n\n</div>\n\nWrite `<!-- note -->` to hide one.',
+    );
+
+    expect(published).not.toContain('Raw. <!--');
+    expect(published).toContain('`<!-- note -->`');
+  });
+
   it('keeps what an attribute holds', () => {
     expect(
       publishedMarkdown(
@@ -90,7 +113,7 @@ describe('publishedMarkdown', () => {
     ).toContain('title="a <!-- b --> c"');
   });
 
-  // A label is matched to its definition by its text, the numbering included.
+  // A label is matched to its definition by its text, whatever numbers its openers.
   it('keeps a reference link whose label shows a comment', () => {
     expect(
       publishedMarkdown(
@@ -99,7 +122,7 @@ describe('publishedMarkdown', () => {
     ).toContain('https://c.example');
   });
 
-  // The rewrite encodes an address, and whatever numbered a run inside it.
+  // The rewrite encodes an address, and whatever numbered an opener inside it.
   it('leaves no trace in what it keeps', () => {
     expect(
       publishedMarkdown('[a](https://a.example/?q=<!--b-->) <!-- hidden -->'),

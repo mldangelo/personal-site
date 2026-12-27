@@ -1,7 +1,8 @@
 import { astToMarkdown, parser, RuleType } from 'markdown-to-jsx/markdown';
 
-/** A run of source shaped like an HTML comment. */
-const COMMENT = /<!--[\s\S]*?-->/g;
+/** What opens an HTML comment, and what closes one. */
+const OPENER = '<!--';
+const CLOSER = '-->';
 
 const isNode = (value) =>
   value !== null && typeof value === 'object' && 'type' in value;
@@ -20,24 +21,29 @@ const isNode = (value) =>
  * HTML block's.
  *
  * In that text only the parser knows a comment from code that shows one. So
- * every run shaped like a comment is numbered before parsing, and one stays
- * only where the parse returns its number inside code or an attribute: any
- * other goes, including one in a body the parser does not read.
+ * every comment opener is numbered before parsing, and one is left alone only
+ * where the parse returns its number inside code or an attribute: any other
+ * opens a comment, which goes with its closer, including one in a body the
+ * parser does not read.
  *
  * @param {string} source
  * @returns {string}
  */
 export function publishedMarkdown(source) {
-  // What a run is numbered with: a word the source does not hold, in letters
-  // alone, which nothing the rewrite escapes or encodes can change.
-  let word = 'numberedrun';
-  while (source.includes(word)) word += 'x';
-  const number = new RegExp(`${word}(\\d+)z`, 'g');
-  const numberedRun = new RegExp(`<!--${number.source}[\\s\\S]*?-->`, 'g');
+  // What an opener is numbered with: a word the source does not hold, then
+  // the number in the case of as many letters as the largest needs. In
+  // letters alone, nothing the rewrite escapes or encodes can change it. In
+  // their case alone, two labels alike still match, since a label finds its
+  // definition whatever its case.
+  let word = 'commentopener';
+  while (source.toLowerCase().includes(word)) word += 'q';
+  const width = source.split(OPENER).length.toString(2).length;
+  const number = new RegExp(`${word}([aA]{${width}})`, 'g');
+  const numberedOpener = new RegExp(OPENER + number.source, 'g');
 
   /** Text the rewrite reproduces as written rather than from its parse. */
   const verbatim = [];
-  /** The numbers of the runs the parser reads as text, not as comments. */
+  /** The numbers of the openers the parser reads as text, not as comments. */
   const shown = new Set();
   let removed = false;
 
@@ -53,19 +59,26 @@ export function publishedMarkdown(source) {
           : Object.values(value.attrs ?? {});
       for (const text of texts) {
         if (typeof text !== 'string') continue;
-        for (const [, run] of text.matchAll(number)) shown.add(run);
+        for (const [, opener] of text.matchAll(number)) shown.add(opener);
       }
       for (const child of Object.values(value)) readShown(child);
     }
   }
 
-  /** Source kept as written, without the runs no reader is shown. */
+  /** Source kept as written, without the comments in it. */
   function withoutHidden(text) {
-    return text.replace(numberedRun, (run, its) => {
-      if (shown.has(its)) return run;
+    let kept = '';
+    let from = 0;
+    for (const opener of text.matchAll(numberedOpener)) {
+      // One inside a comment already cut opens nothing.
+      if (opener.index < from || shown.has(opener[1])) continue;
+      const closer = text.indexOf(CLOSER, opener.index);
+      if (closer === -1) break;
+      kept += text.slice(from, opener.index);
+      from = closer + CLOSER.length;
       removed = true;
-      return '';
-    });
+    }
+    return kept + text.slice(from);
   }
 
   // Children are arrays of nodes; list items and table rows nest them deeper.
@@ -99,12 +112,11 @@ export function publishedMarkdown(source) {
       });
   }
 
-  // Runs alike share a number, so that two labels alike still match.
-  const numbers = new Map();
+  let openers = 0;
   const parsed = parser(
-    source.replace(COMMENT, (run) => {
-      if (!numbers.has(run)) numbers.set(run, numbers.size);
-      return `<!--${word}${numbers.get(run)}z${run.slice(4)}`;
+    source.replaceAll(OPENER, () => {
+      const digits = (openers++).toString(2).padStart(width, '0');
+      return OPENER + word + digits.replaceAll('0', 'a').replaceAll('1', 'A');
     }),
   );
   const refs =
@@ -114,9 +126,11 @@ export function publishedMarkdown(source) {
     .map((label) => refs[label]);
 
   readShown(parsed);
-  // A footnote's body is kept as source too, and read with inline rules.
+  // A footnote's body is kept as source too, and the renderer reads it with
+  // inline rules. The parser has none to offer, but reads a paragraph that
+  // way: on one line and behind a word, nothing in the body opens a block.
   for (const footnote of footnotes) {
-    readShown(parser(footnote.target, { forceInline: true }));
+    readShown(parser(`a ${footnote.target.replace(/\s+/g, ' ')}`));
   }
 
   const ast = prune(parsed);
