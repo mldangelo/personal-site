@@ -22,6 +22,7 @@ import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { basename, join } from 'node:path';
 import { createElement as h } from 'react';
+import { smartQuotes } from '../src/lib/smart-quotes.mjs';
 import { fontCoverage, uncoveredCharacters } from './lib/font-coverage.mjs';
 import { loadFont } from './lib/fonts.mjs';
 import { requireSharp } from './lib/image-renderer.mjs';
@@ -209,14 +210,6 @@ function siteCard() {
   );
 }
 
-/** Straight quotes are a typewriter artifact; the card is set type. */
-function typeset(text) {
-  return text
-    .replace(/"([^"]*)"/g, '“$1”')
-    .replace(/(\w)'(\w)/g, '$1’$2')
-    .replace(/'/g, '’');
-}
-
 function postCard(post) {
   return cardShell(
     post.readout,
@@ -236,7 +229,7 @@ function postCard(post) {
           wordBreak: WORD_BREAK,
         },
       },
-      typeset(post.title),
+      smartQuotes(post.title),
     ),
     // The description is prose, so it is the one thing on a card set in the
     // body face.
@@ -254,7 +247,7 @@ function postCard(post) {
           wordBreak: WORD_BREAK,
         },
       },
-      typeset(post.description),
+      smartQuotes(post.description),
     ),
   );
 }
@@ -335,8 +328,8 @@ for (const post of posts) {
         '—',
         AUTHOR,
         post.dateLabel,
-        typeset(post.title),
-        typeset(post.description),
+        smartQuotes(post.title),
+        smartQuotes(post.description),
         ...readoutText(post.readout),
       ],
       remedy:
