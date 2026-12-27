@@ -1,5 +1,3 @@
-import Image from 'next/image';
-
 import type { Project } from '@/data/projects';
 import { smartQuotes } from '@/lib/typography';
 import { withBasePath } from '@/lib/utils';
@@ -11,10 +9,10 @@ interface EntryProps {
 }
 
 /**
- * The 16:10 frame every thumbnail is cropped to, at twice its largest rendered
- * size.
+ * The 16:10 frame every thumbnail is cropped to, at three times its largest
+ * rendered size.
  */
-const THUMBNAIL = { width: 240, height: 150 } as const;
+const THUMBNAIL = { width: 360, height: 225 } as const;
 
 /**
  * Where a row sits in the page's hierarchy, read from the data rather than
@@ -60,13 +58,15 @@ export default function Entry({ data }: EntryProps) {
         // alt, and loaded only when the row is reached. It comes first in the
         // source because the phone layout sets it beside the lines that
         // follow; the wide layout places it by column, whatever the order.
-        <Image
+        // biome-ignore lint/performance/noImgElement: a plain img keeps the next/image runtime off this page
+        <img
           className="project-entry-thumb"
           src={withBasePath(image)}
           alt=""
           width={THUMBNAIL.width}
           height={THUMBNAIL.height}
           loading="lazy"
+          decoding="async"
         />
       )}
 

@@ -169,8 +169,15 @@ function textOf(nodes: MarkdownToJSX.ASTNode[]): string {
         case RuleType.htmlSelfClosing:
           if (INLINE_ELEMENTS.has(node.tag))
             return node.tag === 'br' ? ' ' : '';
-          // `u` is the source as written; the parser does not type it.
-          return (node as { u?: string }).u ?? `<${node.tag}>`;
+          // The tag as written. The parser keeps it in an internal field
+          // whose minified name changes between releases, so it is found by
+          // what it holds.
+          return (
+            Object.values(node).find(
+              (value): value is string =>
+                typeof value === 'string' && value.startsWith('<'),
+            ) ?? `<${node.tag}>`
+          );
         case RuleType.htmlBlock: {
           const inner = textOf(node.children ?? []);
           return INLINE_ELEMENTS.has(node.tag)

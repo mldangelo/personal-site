@@ -101,7 +101,7 @@
 }
 
 .post-date {
-  display: block;
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--color-fg-light);
   margin-bottom: 0.75rem;

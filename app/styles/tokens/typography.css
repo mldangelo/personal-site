@@ -6,6 +6,18 @@
      mono    — JetBrains Mono, data: dates, counts, tags, and code
    ======================================== */
 
+/* Menlo at JetBrains Mono's advance, 0.6em, and on its vertical metrics. Every
+   glyph of a monospaced face is one width, so once the advances agree a line
+   set in the fallback breaks exactly where the web font breaks it. */
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Menlo Regular'), local('Menlo-Regular');
+  size-adjust: 99.66%;
+  ascent-override: 102.35%;
+  descent-override: 30.1%;
+  line-gap-override: 0%;
+}
+
 @theme {
   /* ===================
      FONT FAMILIES

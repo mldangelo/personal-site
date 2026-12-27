@@ -31,6 +31,9 @@ vi.mock('next/navigation', () => ({
   usePathname() {
     return '/';
   },
+  useSelectedLayoutSegment() {
+    return null;
+  },
 }));
 
 // Global test configuration

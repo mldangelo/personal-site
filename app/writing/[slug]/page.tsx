@@ -11,7 +11,7 @@ import {
   readImageSize,
   readPostImageSizes,
 } from '@/lib/imageSize';
-import { sharedOpenGraph, sharedTwitter } from '@/lib/metadata';
+import { feedAlternates, sharedOpenGraph, sharedTwitter } from '@/lib/metadata';
 import { getPostBySlug, getPostSlugs, type Post } from '@/lib/posts';
 import {
   blogPostingNode,
@@ -133,7 +133,7 @@ export async function generateMetadata({
     description: post.description,
     ...(post.draft
       ? { robots: { index: false, follow: false } }
-      : { alternates: { canonical: url } }),
+      : { alternates: { ...feedAlternates, canonical: url } }),
     openGraph: {
       ...sharedOpenGraph,
       type: 'article',
@@ -197,9 +197,15 @@ export default async function PostPage({ params }: PageProps) {
       <article className="post-page">
         <ReadingProgress />
         <header className="post-header">
-          <time className="post-date" dateTime={post.date}>
-            {formatDate(post.date)}
-          </time>
+          <div className="post-date">
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            {post.updated && post.updated !== post.date && (
+              <>
+                {' · Updated '}
+                <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+              </>
+            )}
+          </div>
           <h1 className="post-title">{smartQuotes(post.title)}</h1>
           <p className="post-description">{smartQuotes(post.description)}</p>
         </header>

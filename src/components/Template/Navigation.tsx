@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useSelectedLayoutSegment } from 'next/navigation';
 
 import routes from '@/data/routes';
 import { isActiveRoute } from '@/lib/routes';
@@ -12,7 +12,7 @@ import Hamburger from './Hamburger';
 import ThemeToggle from './ThemeToggle';
 
 export default function Navigation() {
-  const pathname = usePathname();
+  const segment = useSelectedLayoutSegment();
 
   return (
     <header className="site-header">
@@ -31,7 +31,7 @@ export default function Navigation() {
         {routes
           .filter((l) => !l.index && l.primary !== false)
           .map((l) => {
-            const active = isActiveRoute(pathname, l.path);
+            const active = isActiveRoute(segment, l.path);
 
             return (
               <Link

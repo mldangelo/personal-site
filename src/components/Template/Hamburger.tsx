@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useSelectedLayoutSegment } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { MENU_ID } from '@/lib/page-ids';
@@ -11,7 +11,7 @@ import { smartQuotes } from '../../lib/typography';
 import SlideMenu from './SlideMenu';
 
 export default function Hamburger() {
-  const pathname = usePathname();
+  const segment = useSelectedLayoutSegment();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -73,7 +73,7 @@ export default function Hamburger() {
         {routes
           .filter((l) => l.primary !== false)
           .map((l) => {
-            const active = isActiveRoute(pathname, l.path);
+            const active = isActiveRoute(segment, l.path);
 
             return (
               <li key={l.label}>

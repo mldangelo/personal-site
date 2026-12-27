@@ -104,6 +104,13 @@ describe('PostContent figures', () => {
     expect(html).not.toContain('title="Spend');
   });
 
+  // A title is an attribute, so no text rule ever sees it.
+  it('sets quotes in a caption', () => {
+    expect(markup("![Alt](/og.png \"It's the 'before' run\")\n")).toContain(
+      'It\u2019s the \u2018before\u2019 run</figcaption>',
+    );
+  });
+
   it('keeps the tooltip on an image that stays inline, with no figure', () => {
     const html = markup(
       'Intro.\n\nInline ![Alt](/og.png "Hover") in a line.\n',
@@ -178,6 +185,13 @@ describe('PostContent raw HTML', () => {
     expect(html).not.toMatch(/style=|<img|<b>/);
   });
 
+  // In HTML a `<` opens a tag only before a letter, `/`, `!`, or `?`.
+  it('keeps a comparison in a raw code block', () => {
+    expect(
+      markup('<pre><code>if (a < b && c > d) {}</code></pre>\n'),
+    ).toContain('<code>if (a &lt; b &amp;&amp; c &gt; d) {}</code>');
+  });
+
   // next/image would write a srcset of its own over the author's.
   it('keeps a raw image as written: candidates, sizes, and id', () => {
     const sizes = { '/og.png': { width: 1200, height: 630 } };
@@ -197,6 +211,16 @@ describe('PostContent raw HTML', () => {
     expect(
       markup('<p hidden id="note" lang="fr" dir="rtl">Bonjour</p>\n'),
     ).toMatch(/<p hidden="" id="note" lang="fr" dir="rtl">Bonjour<\/p>/);
+  });
+
+  it("keeps a raw paragraph's attributes on the figure it becomes", () => {
+    const html = markup(
+      '<p id="shot" lang="fr" class="wide" style="margin:0"><img src="/og.png" alt="Card"></p>\n',
+    );
+
+    expect(html).toContain(
+      '<figure id="shot" lang="fr" class="prose-figure wide" style="margin:0;--figure-width:1200px">',
+    );
   });
 
   // Copied with curly quotes, `{"ok":true}` no longer parses as JSON.

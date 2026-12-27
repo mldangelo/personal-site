@@ -4,7 +4,6 @@ import { decodeEntity } from 'markdown-to-jsx/entities';
 import Markdown, { RuleType } from 'markdown-to-jsx/react';
 import Image from 'next/image';
 import type {
-  ComponentProps,
   ElementType,
   HTMLAttributes,
   KeyboardEvent as ReactKeyboardEvent,
@@ -25,6 +24,7 @@ import { planMarkdownHeadingAnchors } from '@/lib/anchors';
 import type { ImageSize } from '@/lib/imageSize';
 import { createElementWithBasePath, smartQuotesRule } from '@/lib/markdown';
 import { isRootRelative, prefixSrcset, splitSrcset } from '@/lib/site-url.mjs';
+import { smartQuotes } from '@/lib/typography';
 import { BASE_PATH, withBasePath } from '@/lib/utils';
 
 interface PostContentProps {
@@ -210,11 +210,13 @@ function scrollCodeFence(event: ReactKeyboardEvent<HTMLPreElement>) {
 /**
  * A raw `<pre>`'s body as the text it shows: tags dropped, entities decoded.
  * The parser keeps that body as opaque text, so as HTML it could carry markup
- * the Markdown checks never read: a `style` URL, an image, a script link.
+ * the Markdown checks never read: a `style` URL, an image, a script link. A
+ * `<` opens a tag only where HTML reads one, before a letter, `/`, `!`, or
+ * `?`, so the one in `a < b` is text.
  */
 function rawPreText(html: string): string {
   return html
-    .replace(/<[^>]*>/g, '')
+    .replace(/<[a-z!?/][^>]*>/gi, '')
     .replace(/&(#x[\da-f]+|#\d+|[a-z][\da-z]*);/gi, (entity, name: string) => {
       if (name[0] !== '#') return decodeEntity(name) ?? entity;
       const code =
@@ -467,26 +469,36 @@ export default function PostContent({
         overrides: {
           ...headingOverrides(headingPlan.aliases),
           p: {
-            component: ({ children, ...attributes }: ComponentProps<'p'>) => {
+            component: ({
+              children,
+              ...attributes
+            }: HTMLAttributes<HTMLElement>) => {
               const items = Children.toArray(children);
               const image =
                 items.length === 1 ? figureImage(items[0], ProseImage) : null;
 
-              // A raw paragraph keeps what its author wrote on it: `hidden`,
-              // an `id` a link targets, `lang`, `dir`.
+              // A raw paragraph keeps what its author wrote on it, and so
+              // does the figure a lone image makes of it: `hidden`, an `id` a
+              // link targets, `lang`, `dir`.
               if (!image) {
                 return <p {...attributes}>{children}</p>;
               }
 
               return (
                 <figure
-                  className="prose-figure"
+                  {...attributes}
+                  className={
+                    attributes.className
+                      ? `prose-figure ${attributes.className}`
+                      : 'prose-figure'
+                  }
                   // Local images are measured at build time, so a wide local
                   // figure can exceed the reading measure without being
                   // upscaled past its own pixels. Remote images retain the
                   // documented fallback because their bytes are unavailable.
                   style={
                     {
+                      ...attributes.style,
                       '--figure-width': `${sizeFor(image.src).width}px`,
                     } as CSSProperties
                   }
@@ -509,7 +521,7 @@ export default function PostContent({
                   </CaptionedFigure>
                   {image.caption ? (
                     <figcaption className="prose-figcaption">
-                      {image.caption}
+                      {smartQuotes(image.caption)}
                     </figcaption>
                   ) : null}
                 </figure>

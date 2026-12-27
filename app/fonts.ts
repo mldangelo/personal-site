@@ -34,8 +34,14 @@ export const jetbrainsMono = localFont({
   weight: '100 800',
   style: 'normal',
   display: 'swap',
-  fallback: ['SFMono-Regular', 'Consolas'],
-  adjustFontFallback: 'Arial',
+  // A monospaced face stands in for a monospaced one, so text set in the
+  // fallback breaks where the web font will: `JetBrains Mono Fallback` is
+  // Menlo sized to this font's advance (`app/styles/tokens/typography.css`),
+  // and Courier New shares that advance as it is. Arial, the only sans-serif
+  // `adjustFontFallback` offers, matches the average width of some text and
+  // the actual width of none.
+  fallback: ['JetBrains Mono Fallback', 'Courier New'],
+  adjustFontFallback: false,
 });
 
 /**

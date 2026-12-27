@@ -15,6 +15,10 @@ describe('toPlainText', () => {
     ['see <a href="https://example.com" title="a > b">B</a>', 'see B'],
     ['a note<!-- not for readers --> ends', 'a note ends'],
     ['typed as vector<int> here', 'typed as vector<int> here'],
+    [
+      'stores vector<unsigned int> values',
+      'stores vector<unsigned int> values',
+    ],
     // Markup goes; the prose around it stays as written.
     ['See [docs](https://example.com).', 'See docs.'],
     ['first  \nsecond', 'first second'],
