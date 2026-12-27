@@ -178,6 +178,13 @@ describe('PostContent raw HTML', () => {
     expect(html).not.toMatch(/style=|<img|<b>/);
   });
 
+  // In HTML a `<` opens a tag only before a letter, `/`, `!`, or `?`.
+  it('keeps a comparison in a raw code block', () => {
+    expect(
+      markup('<pre><code>if (a < b && c > d) {}</code></pre>\n'),
+    ).toContain('<code>if (a &lt; b &amp;&amp; c &gt; d) {}</code>');
+  });
+
   // next/image would write a srcset of its own over the author's.
   it('keeps a raw image as written: candidates, sizes, and id', () => {
     const sizes = { '/og.png': { width: 1200, height: 630 } };

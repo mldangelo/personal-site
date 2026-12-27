@@ -210,11 +210,13 @@ function scrollCodeFence(event: ReactKeyboardEvent<HTMLPreElement>) {
 /**
  * A raw `<pre>`'s body as the text it shows: tags dropped, entities decoded.
  * The parser keeps that body as opaque text, so as HTML it could carry markup
- * the Markdown checks never read: a `style` URL, an image, a script link.
+ * the Markdown checks never read: a `style` URL, an image, a script link. A
+ * `<` opens a tag only where HTML reads one, before a letter, `/`, `!`, or
+ * `?`, so the one in `a < b` is text.
  */
 function rawPreText(html: string): string {
   return html
-    .replace(/<[^>]*>/g, '')
+    .replace(/<[a-z!?/][^>]*>/gi, '')
     .replace(/&(#x[\da-f]+|#\d+|[a-z][\da-z]*);/gi, (entity, name: string) => {
       if (name[0] !== '#') return decodeEntity(name) ?? entity;
       const code =
