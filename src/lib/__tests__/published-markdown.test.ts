@@ -70,6 +70,18 @@ describe('publishedMarkdown', () => {
     expect(published).toContain('`<!-- shown -->`');
   });
 
+  // Backticks make code only where the parser reads them as code.
+  it.each([
+    ['a footnote', 'Text.[^1]\n\n[^1]: A note <!-- hidden `code` --> ends.'],
+    [
+      'raw HTML',
+      '<div>Raw <!-- hidden `code` --> ends \\`<!-- hidden -->\\`.</div>',
+    ],
+    ['a raw pre', '<pre>\nline `<!-- hidden -->`\n</pre>'],
+  ])('drops a comment that only looks like code in %s', (_, source) => {
+    expect(publishedMarkdown(source)).not.toContain('hidden');
+  });
+
   // Raw HTML is written back as authored, so a definition it cites stays.
   it('keeps a definition cited from inside raw HTML', () => {
     expect(
