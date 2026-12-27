@@ -197,9 +197,15 @@ export default async function PostPage({ params }: PageProps) {
       <article className="post-page">
         <ReadingProgress />
         <header className="post-header">
-          <time className="post-date" dateTime={post.date}>
-            {formatDate(post.date)}
-          </time>
+          <div className="post-date">
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            {post.updated && post.updated !== post.date && (
+              <>
+                {' · Updated '}
+                <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+              </>
+            )}
+          </div>
           <h1 className="post-title">{smartQuotes(post.title)}</h1>
           <p className="post-description">{smartQuotes(post.description)}</p>
         </header>

@@ -211,4 +211,19 @@ describe('writing post structured data', () => {
       (openGraph as { modifiedTime?: string } | undefined)?.modifiedTime,
     ).toBe(published === modified ? undefined : modified);
   });
+
+  // A reader sees the revision the metadata claims, and no second date on a
+  // post never revised.
+  it.each([
+    ['zz-without-image-fixture', ['2026-01-10', '2026-03-02']],
+    ['zz-with-image-fixture', ['2026-01-09']],
+  ])('shows the dates of %s in its header', async (slug, dates) => {
+    const [header] = renderToStaticMarkup(
+      await PostPage({ params: Promise.resolve({ slug }) }),
+    ).match(/<header[\s\S]*?<\/header>/) ?? [''];
+
+    expect(
+      [...header.matchAll(/<time dateTime="([^"]+)"/gi)].map(([, day]) => day),
+    ).toEqual(dates);
+  });
 });
