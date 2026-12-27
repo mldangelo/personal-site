@@ -82,6 +82,30 @@ describe('publishedMarkdown', () => {
     expect(publishedMarkdown(source)).not.toContain('hidden');
   });
 
+  it('keeps what an attribute holds', () => {
+    expect(
+      publishedMarkdown(
+        '<div title="a <!-- b --> c">Raw <!-- hidden --></div>',
+      ),
+    ).toContain('title="a <!-- b --> c"');
+  });
+
+  // A label is matched to its definition by its text, the numbering included.
+  it('keeps a reference link whose label shows a comment', () => {
+    expect(
+      publishedMarkdown(
+        'See [the `<!-- c -->` syntax]. <!-- hidden -->\n\n[the `<!-- c -->` syntax]: https://c.example',
+      ),
+    ).toContain('https://c.example');
+  });
+
+  // The rewrite encodes an address, and whatever numbered a run inside it.
+  it('leaves no trace in what it keeps', () => {
+    expect(
+      publishedMarkdown('[a](https://a.example/?q=<!--b-->) <!-- hidden -->'),
+    ).toMatch(/q=(<|%3C)!--b--(>|%3E)\)/);
+  });
+
   // Raw HTML is written back as authored, so a definition it cites stays.
   it('keeps a definition cited from inside raw HTML', () => {
     expect(

@@ -2,10 +2,6 @@ import { astToMarkdown, parser, RuleType } from 'markdown-to-jsx/markdown';
 
 /** A run of source shaped like an HTML comment. */
 const COMMENT = /<!--[\s\S]*?-->/g;
-/** A private-use character, which no source holds, to number a run with. */
-const MARK = '\uE000';
-const NUMBER = new RegExp(`${MARK}(\\d+)${MARK}`, 'g');
-const NUMBERED_RUN = new RegExp(`<!--${NUMBER.source}[\\s\\S]*?-->`, 'g');
 
 const isNode = (value) =>
   value !== null && typeof value === 'object' && 'type' in value;
@@ -25,37 +21,48 @@ const isNode = (value) =>
  *
  * In that text only the parser knows a comment from code that shows one. So
  * every run shaped like a comment is numbered before parsing, and one stays
- * only where the parse returns its number inside code: any other goes,
- * including one in a body the parser does not read.
+ * only where the parse returns its number inside code or an attribute: any
+ * other goes, including one in a body the parser does not read.
  *
  * @param {string} source
  * @returns {string}
  */
 export function publishedMarkdown(source) {
+  // What a run is numbered with: a word the source does not hold, in letters
+  // alone, which nothing the rewrite escapes or encodes can change.
+  let word = 'numberedrun';
+  while (source.includes(word)) word += 'x';
+  const number = new RegExp(`${word}(\\d+)z`, 'g');
+  const numberedRun = new RegExp(`<!--${number.source}[\\s\\S]*?-->`, 'g');
+
   /** Text the rewrite reproduces as written rather than from its parse. */
   const verbatim = [];
-  /** The numbers of the runs that sit in code, which a reader is shown. */
+  /** The numbers of the runs the parser reads as text, not as comments. */
   const shown = new Set();
   let removed = false;
 
-  function readCode(value) {
+  // Code shows a reader what it holds, and an attribute's value is the
+  // element's own.
+  function readShown(value) {
     if (Array.isArray(value)) {
-      for (const item of value) readCode(item);
+      for (const item of value) readShown(item);
     } else if (isNode(value)) {
-      if (
-        value.type === RuleType.codeInline ||
-        value.type === RuleType.codeBlock
-      ) {
-        for (const [, number] of value.text.matchAll(NUMBER)) shown.add(number);
+      const texts =
+        value.type === RuleType.codeInline || value.type === RuleType.codeBlock
+          ? [value.text]
+          : Object.values(value.attrs ?? {});
+      for (const text of texts) {
+        if (typeof text !== 'string') continue;
+        for (const [, run] of text.matchAll(number)) shown.add(run);
       }
-      for (const child of Object.values(value)) readCode(child);
+      for (const child of Object.values(value)) readShown(child);
     }
   }
 
   /** Source kept as written, without the runs no reader is shown. */
   function withoutHidden(text) {
-    return text.replace(NUMBERED_RUN, (run, number) => {
-      if (shown.has(number)) return run;
+    return text.replace(numberedRun, (run, its) => {
+      if (shown.has(its)) return run;
       removed = true;
       return '';
     });
@@ -92,12 +99,13 @@ export function publishedMarkdown(source) {
       });
   }
 
-  let runs = 0;
+  // Runs alike share a number, so that two labels alike still match.
+  const numbers = new Map();
   const parsed = parser(
-    source.replace(
-      COMMENT,
-      (run) => `<!--${MARK}${runs++}${MARK}${run.slice(4)}`,
-    ),
+    source.replace(COMMENT, (run) => {
+      if (!numbers.has(run)) numbers.set(run, numbers.size);
+      return `<!--${word}${numbers.get(run)}z${run.slice(4)}`;
+    }),
   );
   const refs =
     parsed.find((node) => node.type === RuleType.refCollection)?.refs ?? {};
@@ -105,10 +113,10 @@ export function publishedMarkdown(source) {
     .filter((label) => label.startsWith('^'))
     .map((label) => refs[label]);
 
-  readCode(parsed);
+  readShown(parsed);
   // A footnote's body is kept as source too, and read with inline rules.
   for (const footnote of footnotes) {
-    readCode(parser(footnote.target, { forceInline: true }));
+    readShown(parser(footnote.target, { forceInline: true }));
   }
 
   const ast = prune(parsed);
@@ -127,5 +135,5 @@ export function publishedMarkdown(source) {
     }
   }
 
-  return removed ? astToMarkdown(ast).replace(NUMBER, '') : source;
+  return removed ? astToMarkdown(ast).replace(number, '') : source;
 }
