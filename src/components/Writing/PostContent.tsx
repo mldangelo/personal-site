@@ -4,7 +4,6 @@ import { decodeEntity } from 'markdown-to-jsx/entities';
 import Markdown, { RuleType } from 'markdown-to-jsx/react';
 import Image from 'next/image';
 import type {
-  ComponentProps,
   ElementType,
   HTMLAttributes,
   KeyboardEvent as ReactKeyboardEvent,
@@ -469,26 +468,36 @@ export default function PostContent({
         overrides: {
           ...headingOverrides(headingPlan.aliases),
           p: {
-            component: ({ children, ...attributes }: ComponentProps<'p'>) => {
+            component: ({
+              children,
+              ...attributes
+            }: HTMLAttributes<HTMLElement>) => {
               const items = Children.toArray(children);
               const image =
                 items.length === 1 ? figureImage(items[0], ProseImage) : null;
 
-              // A raw paragraph keeps what its author wrote on it: `hidden`,
-              // an `id` a link targets, `lang`, `dir`.
+              // A raw paragraph keeps what its author wrote on it, as the
+              // figure it may become too: `hidden`, an `id` a link targets,
+              // `lang`, `dir`.
               if (!image) {
                 return <p {...attributes}>{children}</p>;
               }
 
               return (
                 <figure
-                  className="prose-figure"
+                  {...attributes}
+                  className={
+                    attributes.className
+                      ? `prose-figure ${attributes.className}`
+                      : 'prose-figure'
+                  }
                   // Local images are measured at build time, so a wide local
                   // figure can exceed the reading measure without being
                   // upscaled past its own pixels. Remote images retain the
                   // documented fallback because their bytes are unavailable.
                   style={
                     {
+                      ...attributes.style,
                       '--figure-width': `${sizeFor(image.src).width}px`,
                     } as CSSProperties
                   }

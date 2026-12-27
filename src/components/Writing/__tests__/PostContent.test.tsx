@@ -206,6 +206,16 @@ describe('PostContent raw HTML', () => {
     ).toMatch(/<p hidden="" id="note" lang="fr" dir="rtl">Bonjour<\/p>/);
   });
 
+  it('keeps them when the paragraph becomes a figure', () => {
+    const html = markup(
+      '<p id="shot" lang="fr" class="wide" style="margin:0"><img src="/og.png" alt="Card"></p>\n',
+    );
+
+    expect(html).toContain(
+      '<figure id="shot" lang="fr" class="prose-figure wide" style="margin:0;--figure-width:1200px">',
+    );
+  });
+
   // Copied with curly quotes, `{"ok":true}` no longer parses as JSON.
   it('sets quotes in prose but not in raw code', () => {
     const html = markup('A "quote" and <code>{"ok":true}</code>.\n');
