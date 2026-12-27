@@ -7,6 +7,7 @@ import { AUTHOR_NAME, SITE_URL, TWITTER_HANDLE } from '@/lib/utils';
 import { metadata as aboutMetadata } from '../about/page';
 import { metadata as contactMetadata } from '../contact/page';
 import { metadata as notFoundMetadata } from '../not-found';
+import { metadata as homeMetadata } from '../page';
 import { metadata as projectsMetadata } from '../projects/page';
 import { metadata as resumeMetadata } from '../resume/page';
 import { metadata as speakingMetadata } from '../speaking/page';
@@ -56,10 +57,18 @@ describe('page metadata', () => {
     expect(JSON.stringify(metadata.twitter?.images)).toContain(HOME_CARD_PATH);
   });
 
-  it('writing advertises its feed', () => {
-    expect(writingMetadata.alternates?.types).toEqual({
-      'application/rss+xml': '/feed.xml',
+  // A feed reader is handed the homepage or a post as often as the index.
+  it('every page that lists or carries writing advertises the feed', async () => {
+    const [slug] = getPostSlugs();
+    const postMetadata = await generatePostMetadata({
+      params: Promise.resolve({ slug }),
     });
+
+    for (const metadata of [homeMetadata, writingMetadata, postMetadata]) {
+      expect(metadata.alternates?.types).toEqual({
+        'application/rss+xml': '/feed.xml',
+      });
+    }
   });
 
   // A post declares the card generated for it rather than the site card, so a

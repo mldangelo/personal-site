@@ -11,7 +11,7 @@ import {
   readImageSize,
   readPostImageSizes,
 } from '@/lib/imageSize';
-import { sharedOpenGraph, sharedTwitter } from '@/lib/metadata';
+import { feedAlternates, sharedOpenGraph, sharedTwitter } from '@/lib/metadata';
 import { getPostBySlug, getPostSlugs, type Post } from '@/lib/posts';
 import {
   blogPostingNode,
@@ -133,7 +133,7 @@ export async function generateMetadata({
     description: post.description,
     ...(post.draft
       ? { robots: { index: false, follow: false } }
-      : { alternates: { canonical: url } }),
+      : { alternates: { ...feedAlternates, canonical: url } }),
     openGraph: {
       ...sharedOpenGraph,
       type: 'article',
