@@ -5,26 +5,27 @@ import Navigation from '../../Template/Navigation';
 
 let segment: string | null = null;
 vi.mock('next/navigation', () => ({
-  usePathname: () => '/',
+  // The address of a dead link under a section, where the 404 page answers.
+  usePathname: () => '/writing/gone',
   useSelectedLayoutSegment: () => segment,
 }));
 
 describe('Navigation', () => {
-  // A post belongs to its section, and the 404 page to none, whatever address
-  // it was served at.
   it.each([
     ['writing', ['Writing']],
     ['/_not-found', []],
-    [null, []],
-  ])('marks the section of the %s segment as current', (current, labels) => {
-    segment = current;
-    render(<Navigation />);
+  ])(
+    'marks the current section by the %s segment, not the address',
+    (current, labels) => {
+      segment = current;
+      render(<Navigation />);
 
-    const primary = screen.getByRole('navigation', { name: 'Primary' });
-    expect(
-      within(primary)
-        .queryAllByRole('link', { current: 'page' })
-        .map((link) => link.textContent),
-    ).toEqual(labels);
-  });
+      const primary = screen.getByRole('navigation', { name: 'Primary' });
+      expect(
+        within(primary)
+          .queryAllByRole('link', { current: 'page' })
+          .map((link) => link.textContent),
+      ).toEqual(labels);
+    },
+  );
 });

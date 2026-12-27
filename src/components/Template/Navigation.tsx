@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useSelectedLayoutSegment } from 'next/navigation';
 
 import routes from '@/data/routes';
+import { isActiveRoute } from '@/lib/routes';
 import { smartQuotes } from '@/lib/typography';
 import { AUTHOR_NAME } from '@/lib/utils';
 
@@ -11,10 +12,6 @@ import Hamburger from './Hamburger';
 import ThemeToggle from './ThemeToggle';
 
 export default function Navigation() {
-  // The route tree, not the address. The 404 page is exported once and
-  // hydrates at whatever address was asked for, so under `/writing/gone/` the
-  // address names a section the markup does not, and React keeps the markup:
-  // the link then stays unmarked on the section itself.
   const segment = useSelectedLayoutSegment();
 
   return (
@@ -34,7 +31,7 @@ export default function Navigation() {
         {routes
           .filter((l) => !l.index && l.primary !== false)
           .map((l) => {
-            const active = l.path === `/${segment}`;
+            const active = isActiveRoute(segment, l.path);
 
             return (
               <Link
