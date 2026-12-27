@@ -32,8 +32,8 @@
   "renderer": [
     {
       "name": "next",
-      "version": "16.5.1",
-      "integrity": "sha512-xGxfPz9+YECp/Cc9ayKaIYvAJ9QvsHIcI3EI2dffX0f4XRN6JJTOGuys7zZVvQPfYCC5turaww9qfpUjrhGCHw=="
+      "version": "16.5.3",
+      "integrity": "sha512-B70cRnJcU6bYtTNOp3dA2kQypTQ1hLvqUvKqK/nsuRDXOj6dMpsC3KLk2AFCE3ZAM22/9ZRRbnOkuonQN4k1tA=="
     },
     {
       "name": "react",
@@ -63,7 +63,7 @@
     "hairline": "rgba(35, 39, 46, 0.14)"
   },
   "generatorDigest": "16f57869958c31e5e4b5d55dd6a61fbb2881f1a7a993119f734e1d429167e1d1",
-  "imageDigest": "c65a73c3f62da10d330e50caae8bc74a1db46489dc83044dc78b96497cfda86a",
+  "imageDigest": "834cb17748a94f5414a05b48c4f826f4db60867d5636f55c2ad1f9615c45b844",
   "posts": [
     {
       "slug": "why-i-mostly-switched-from-claude-code-to-codex-desktop-app",
@@ -86,7 +86,7 @@
           "value": "12 min"
         }
       ],
-      "imageDigest": "76de75cbb82b825655f000c5705a35fb0148cf6ecec20b995672e1ceadf6104f"
+      "imageDigest": "1148bcd3702c0a7e37bfd7c11554e3c433e9d507c1e0424423ce109c0c23aef8"
     },
     {
       "slug": "claude-code-outage",
@@ -109,7 +109,7 @@
           "value": "2 min"
         }
       ],
-      "imageDigest": "30787e070724f2b59ea911abe423ef9e35bf2ae0c444403a3fe2b581a4459707"
+      "imageDigest": "b5a1e84ed0457a73ecc94c16dae93d7dbf93944c327caaaf7538d22b42b9e619"
     },
     {
       "slug": "eurostar-chatbot-analysis",
@@ -132,7 +132,7 @@
           "value": "4 min"
         }
       ],
-      "imageDigest": "cc028e77aa4e6203aa81b3a4287e1882e9935b72ab67d637894b48dde833f293"
+      "imageDigest": "f39ddf40a10ff1fa758db02896ddfa4d91fd622a98bb6ac0f9f9b99ed37fa78b"
     },
     {
       "slug": "shipping-with-claude-code",
@@ -155,7 +155,7 @@
           "value": "9 min"
         }
       ],
-      "imageDigest": "9dc19014bf02d4e9b17e5aa5c64e7b2d96e6552486e1402a56ce7f89fb32d70f"
+      "imageDigest": "9c510b3dfc7c219946e5cc8c412d5e13243e444e3382c3d79c335d56404f4f73"
     }
   ]
 }
