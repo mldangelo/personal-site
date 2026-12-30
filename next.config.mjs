@@ -57,4 +57,9 @@ if (process.env.ANALYZE === 'true') {
   Object.assign(nextConfig, bundleAnalyzer({ enabled: true })(nextConfig));
 }
 
-export default nextConfig;
+export default process.env.NODE_ENV === 'development'
+  ? async (...args) =>
+      (await import('vibegarden/next/config')).withVibegarden(nextConfig)(
+        ...args,
+      )
+  : nextConfig;
