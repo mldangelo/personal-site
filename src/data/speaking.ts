@@ -16,7 +16,7 @@ export interface Appearance {
   format: AppearanceFormat;
   /** First day of the appearance, or of its event when no day is published. */
   date: string;
-  /** City, as a reader would place the event. */
+  /** City, or "Online" for a virtual event. */
   place: string;
   /** What the title and format leave out: the host, the event, who else. */
   desc: string;
@@ -25,6 +25,15 @@ export interface Appearance {
 }
 
 const appearances: Appearance[] = [
+  {
+    title:
+      'The Trust Budget: Why Agentic Remediation Lives or Dies on Expectation-Setting',
+    format: 'Fireside chat',
+    date: '2026-12-15',
+    place: 'Online',
+    desc: "With Ezra Tanzer (Snyk) on what developers need to see before they'll merge a security fix written by an AI agent. Hosted by ISC2.",
+    link: 'https://www.linkedin.com/posts/ezra-tanzer_yesterday-i-talked-with-michael-dangelo-share-7539056833756528640-HNyg/',
+  },
   // The attendee recap names the panelists in Chet Kapoor's mainstage session.
   {
     title: 'The Future of Security',
