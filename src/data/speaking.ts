@@ -16,15 +16,26 @@ export interface Appearance {
   format: AppearanceFormat;
   /** First day of the appearance, or of its event when no day is published. */
   date: string;
-  /** City, as a reader would place the event. */
+  /** City, or "Online" for a virtual event. */
   place: string;
   /** What the title and format leave out: the host, the event, who else. */
   desc: string;
-  /** The public record of the session. */
-  link: string;
+  /** The organiser's session listing, or null to publish the row without a link. */
+  link: string | null;
 }
 
 const appearances: Appearance[] = [
+  // Snyk's webinar archive confirms the title and date. The session page
+  // opens the recording, so leave this appearance unlinked.
+  {
+    title:
+      'The Trust Budget: Why Agentic Remediation Lives or Dies on Expectation-Setting',
+    format: 'Fireside chat',
+    date: '2026-12-15',
+    place: 'Online',
+    desc: "With Ezra Tanzer (Snyk) on what developers need to see before they'll merge a security fix written by an AI agent. Hosted by ISC2.",
+    link: null,
+  },
   // The attendee recap names the panelists in Chet Kapoor's mainstage session.
   {
     title: 'The Future of Security',
@@ -121,6 +132,10 @@ const appearances: Appearance[] = [
     link: 'https://blackhat.com/archive/usa/2025/arsenal/schedule/index.html#promptfoo-44648',
   },
 ];
+
+export function appearanceKey({ link, date, title }: Appearance): string {
+  return link ?? `${date}:${title}`;
+}
 
 /**
  * Newest first. Derived rather than relying on source order, the way the
