@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { SchemaGraph } from '@/components/Schema';
 import Entry from '@/components/Speaking/Entry';
 import PageWrapper from '@/components/Template/PageWrapper';
-import { getAppearances } from '@/data/speaking';
+import { appearanceKey, getAppearances } from '@/data/speaking';
 import { createPageMetadata } from '@/lib/metadata';
 import { collectionPageNode, sectionPageNodes } from '@/lib/schema';
 import { AUTHOR_NAME } from '@/lib/utils';
@@ -51,7 +51,7 @@ export default function SpeakingPage() {
           </div>
           <ol className="projects-register">
             {appearances.map((appearance) => (
-              <li key={appearance.link}>
+              <li key={appearanceKey(appearance)}>
                 <Entry data={appearance} />
               </li>
             ))}

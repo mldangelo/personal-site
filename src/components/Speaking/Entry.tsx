@@ -20,13 +20,8 @@ interface EntryProps {
 export default function Entry({ data }: EntryProps) {
   const { title, format, date, place, desc, link } = data;
 
-  return (
-    <a
-      className="project-entry"
-      href={link}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+  const body = (
+    <>
       <div className="project-entry-meta">
         <DateRange date={date} />
         <span className="project-entry-role">{format}</span>
@@ -36,13 +31,30 @@ export default function Entry({ data }: EntryProps) {
       <div className="project-entry-body">
         <h3 className="project-entry-title">
           {smartQuotes(title)}
-          <span className="project-entry-external" aria-hidden="true">
-            ↗
-          </span>
+          {link && (
+            <span className="project-entry-external" aria-hidden="true">
+              ↗
+            </span>
+          )}
         </h3>
         <p className="project-entry-desc">{smartQuotes(desc)}</p>
-        <span className="sr-only"> (opens in a new tab)</span>
+        {link && <span className="sr-only"> (opens in a new tab)</span>}
       </div>
+    </>
+  );
+
+  if (!link) {
+    return <div className="project-entry">{body}</div>;
+  }
+
+  return (
+    <a
+      className="project-entry"
+      href={link}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {body}
     </a>
   );
 }
